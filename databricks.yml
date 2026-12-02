@@ -34,7 +34,7 @@ targets:
     default: true
 
     workspace:
-      host: https://dbc-a1f51a45-e23c.cloud.databricks.com/browse/folders/4471586244437662?o=7474645757708493
+      host: https://dbc-a1f51a45-e23c.cloud.databricks.com
 
     variables:
       catalog: final_project_group_8
