@@ -29,6 +29,7 @@ targets:
 
     workspace:
       host: https://dbc-a1f51a45-e23c.cloud.databricks.com
+      root_path: /Workspace/Shared/final_project_group_8/CSCI-E-103-Final-Project-NFL/.bundle/${bundle.target}
 
     variables:
       catalog: final_project_group_8
