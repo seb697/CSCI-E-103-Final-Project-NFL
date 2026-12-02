@@ -1,0 +1,41 @@
+
+bundle:
+  name: nfl_big_data_bowl_2027
+
+# Automatically include job configuration files
+include:
+  - resources/**/*.yml
+
+# Sync project files to Databricks
+sync:
+  include:
+    - notebooks/**
+    - src/**
+    - sql/**
+    - tests/**
+    - config/**
+    - requirements.txt
+    - README.md
+
+# Project configuration
+variables:
+  catalog:
+    description: Unity Catalog catalog name
+    default: final_project_group_8
+
+  schema:
+    description: Unity Catalog schema name
+    default: nfl_big_data_bowl_2027
+
+# Deployment environments
+targets:
+  dev:
+    mode: development
+    default: true
+
+    workspace:
+      host: https://dbc-a1f51a45-e23c.cloud.databricks.com/browse/folders/4471586244437662?o=7474645757708493
+
+    variables:
+      catalog: final_project_group_8
+      schema: nfl_big_data_bowl_2027
