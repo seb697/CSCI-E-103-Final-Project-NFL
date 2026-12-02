@@ -29,3 +29,7 @@ targets:
     variables:
       catalog: final_project_group_8
       schema: nfl_big_data_bowl_2027
+
+    permissions:
+      - group_name: users
+        level: CAN_MANAGE
