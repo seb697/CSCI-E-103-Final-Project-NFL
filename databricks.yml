@@ -10,12 +10,6 @@ include:
 sync:
   include:
     - notebooks/**
-    - src/**
-    - sql/**
-    - tests/**
-    - config/**
-    - requirements.txt
-    - README.md
 
 # Project configuration
 variables:
