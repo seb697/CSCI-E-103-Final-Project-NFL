@@ -25,6 +25,7 @@ The pipeline follows the Medallion Architecture:
 
 ## Repository Structure
 
+```text
 .
 ├── databricks.yml
 ├── notebooks/
@@ -37,6 +38,7 @@ The pipeline follows the Medallion Architecture:
 └── .github/
     └── workflows/
         └── databricks.yml
+```
 
 ## Notebooks
 
