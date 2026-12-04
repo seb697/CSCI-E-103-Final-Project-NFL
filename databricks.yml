@@ -1,3 +1,12 @@
+# Configures the Databricks Asset Bundle for the NFL Big Data Bowl 2027 project.
+# Automatically includes job and resource configuration files from the resources directory.
+# Synchronizes project notebooks from the notebooks directory to Databricks.
+# Defines the Unity Catalog catalog and schema used to store project data.
+# Configures the development deployment target as the default environment.
+# Specifies the Databricks workspace and a unique deployment path for the bundle.
+# Assigns the project catalog and schema to the development environment.
+# Grants the users group permission to manage the deployed bundle resources.
+
 bundle:
   name: nfl_big_data_bowl_2027
 
