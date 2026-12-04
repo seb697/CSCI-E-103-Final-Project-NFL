@@ -11,7 +11,11 @@ import time
 w = WorkspaceClient()
 
 SOURCE_PATH = "/Workspace/Shared/final_project_group_8"
-DESTINATION_PATH = "/Workspace/Shared/final_project_group_8/CSCI-E-103-Final-Project-NFL/notebooks"
+
+DESTINATION_PATH = (
+    "/Workspace/Shared/final_project_group_8/"
+    "CSCI-E-103-Final-Project-NFL/notebooks"
+)
 
 GITHUB_OWNER = "seb697"
 GITHUB_REPO = "CSCI-E-103-Final-Project-NFL"
@@ -23,7 +27,10 @@ GITHUB_TOKEN = dbutils.secrets.get(
     key="github-token"
 )
 
-API_URL = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}"
+API_URL = (
+    f"https://api.github.com/repos/"
+    f"{GITHUB_OWNER}/{GITHUB_REPO}"
+)
 
 HEADERS = {
     "Authorization": f"Bearer {GITHUB_TOKEN}",
@@ -31,10 +38,13 @@ HEADERS = {
     "X-GitHub-Api-Version": "2022-11-28"
 }
 
+
 # GitHub API request with retries
 
 def github_request(method, url, **kwargs):
+
     for attempt in range(4):
+
         response = requests.request(
             method,
             url,
@@ -47,6 +57,13 @@ def github_request(method, url, **kwargs):
             return response
 
         if response.status_code in [429, 500, 502, 503, 504]:
+
+            print(
+                f"GitHub request failed: "
+                f"{response.status_code}. "
+                f"Retry {attempt + 1}/4"
+            )
+
             time.sleep(2 ** attempt)
             continue
 
@@ -56,6 +73,8 @@ def github_request(method, url, **kwargs):
 
 
 # Copy notebooks from Databricks
+
+print("Starting Databricks notebook synchronization...")
 
 w.workspace.mkdirs(DESTINATION_PATH)
 
@@ -68,13 +87,52 @@ for item in w.workspace.list(SOURCE_PATH):
 
     notebook_name = item.path.rstrip("/").split("/")[-1]
 
+    destination = f"{DESTINATION_PATH}/{notebook_name}"
+
+    print(f"\nProcessing: {notebook_name}")
+
+    # Export source notebook
+
     exported = w.workspace.export(
         path=item.path,
         format=ExportFormat.SOURCE
     )
 
+    # Check whether destination exists
+
+    try:
+
+        existing = w.workspace.get_status(destination)
+
+        existing_type = existing.object_type.value
+
+        print(f"Existing object type: {existing_type}")
+
+        # Remove conflicting FILE
+
+        if existing_type != "NOTEBOOK":
+
+            print(f"Removing existing FILE: {destination}")
+
+            w.workspace.delete(destination)
+
+    except Exception as e:
+
+        error_code = getattr(e, "error_code", None)
+
+        if error_code not in [
+            "RESOURCE_DOES_NOT_EXIST",
+            "NOT_FOUND"
+        ]:
+
+            raise
+
+        print("Destination does not exist. Creating new notebook.")
+
+    # Import notebook (creates if missing, overwrites if existing)
+
     w.workspace.import_(
-        path=f"{DESTINATION_PATH}/{notebook_name}",
+        path=destination,
         content=exported.content,
         format=ImportFormat.SOURCE,
         language=item.language,
@@ -83,9 +141,9 @@ for item in w.workspace.list(SOURCE_PATH):
 
     copied_files.append(notebook_name)
 
-    print(f"Copied: {notebook_name}")
+    print(f"Successfully copied: {notebook_name}")
 
-print("Notebook copying completed.")
+print("\nDatabricks notebook copying completed.")
 
 
 # Export copied notebooks for GitHub
@@ -111,16 +169,19 @@ else:
             exported.content
         ).decode("utf-8")
 
-        github_files[f"{GITHUB_PATH}/{notebook_name}"] = notebook_content
+        github_files[
+            f"{GITHUB_PATH}/{notebook_name}"
+        ] = notebook_content
 
+    print(
+        f"\nPrepared {len(github_files)} notebooks for GitHub."
+    )
 
-    # GitHub branch endpoints
+    # Get latest GitHub branch commit
 
     ref_url = f"{API_URL}/git/ref/heads/{GITHUB_BRANCH}"
+
     update_ref_url = f"{API_URL}/git/refs/heads/{GITHUB_BRANCH}"
-
-
-    # Get latest branch commit
 
     ref_response = github_request("GET", ref_url)
 
@@ -133,8 +194,7 @@ else:
 
     base_tree_sha = commit_response.json()["tree"]["sha"]
 
-
-    # Read existing GitHub notebook files
+    # Read existing GitHub files
 
     existing_files = {}
 
@@ -157,7 +217,6 @@ else:
 
             file_response.raise_for_status()
 
-
     # Identify changed notebooks
 
     changed_files = {
@@ -168,12 +227,14 @@ else:
 
     if not changed_files:
 
-        print("No changes detected. GitHub is already up to date.")
+        print(
+            "\nNo changes detected. "
+            "GitHub is already up to date."
+        )
 
     else:
 
-        print(f"Notebooks changed: {len(changed_files)}")
-
+        print(f"\nNotebooks changed: {len(changed_files)}")
 
         # Create GitHub tree
 
@@ -199,7 +260,6 @@ else:
 
         new_tree_sha = tree_response.json()["sha"]
 
-
         # Create GitHub commit
 
         new_commit_response = github_request(
@@ -214,7 +274,6 @@ else:
 
         new_commit_sha = new_commit_response.json()["sha"]
 
-
         # Check for concurrent branch updates
 
         latest_ref_response = github_request("GET", ref_url)
@@ -228,10 +287,9 @@ else:
                 "No existing commit was overwritten. Rerun the job."
             )
 
-
         # Push commit to GitHub
 
-        push_response = github_request(
+        github_request(
             "PATCH",
             update_ref_url,
             json={
@@ -240,12 +298,15 @@ else:
             }
         )
 
-        print("Successfully committed and pushed notebooks to GitHub.")
+        print(
+            "\nSuccessfully committed and pushed "
+            "notebooks to GitHub."
+        )
 
-        print("Updated notebooks:")
+        print("\nUpdated notebooks:")
 
         for path in changed_files:
             print(path)
 
 
-print("Databricks to GitHub synchronization completed.")
+print("\nDatabricks to GitHub synchronization completed.")

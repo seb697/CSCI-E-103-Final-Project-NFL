@@ -13,6 +13,10 @@
 # MAGIC * Does **separation** actually go with being a good receiver?
 # MAGIC * Can we use Combine data to predict how **much** separation a receiver will get?
 # MAGIC * Does the Combine **break** measurements help, compared to using stopwatch times and body size?
+# MAGIC
+# MAGIC **Resources**
+# MAGIC - [NFL Advanced Stats: How To Use Them and What They Mean](https://sumersports.com/the-zone/nfl-advanced-stats/)
+# MAGIC - [](https://nflanalytic.com/explainer-yac-over-expected.html)
 
 # COMMAND ----------
 
@@ -43,7 +47,9 @@ mlflow.set_experiment(f"/Users/{me}/nfl_wr_separation")
 
 # COMMAND ----------
 
+# DBTITLE 1,Set catalog and project schema
 spark.sql("USE CATALOG final_project_group_8")
+spark.sql("USE SCHEMA nfl_big_data_bowl_2027")   # ml_* output tables land in the project schema, not default
 
 # COMMAND ----------
 
