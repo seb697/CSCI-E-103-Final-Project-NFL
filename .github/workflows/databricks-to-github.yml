@@ -1,9 +1,9 @@
 
-name: Sync Databricks Notebooks to GitHub
+name: Databricks to GitHub
 
 on:
   schedule:
-    - cron: "0 20 * * *"
+    - cron: "30 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,21 +19,6 @@ jobs:
         with:
           ref: main
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install dependencies
-        run: pip install databricks-sdk
-
-      - name: Export Databricks notebooks
-        env:
-          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-          DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
-          DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
-        run: python scripts/sync_databricks_notebooks.py
-
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
@@ -42,8 +27,8 @@ jobs:
           git add notebooks/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Automated Databricks notebook sync"
+            git commit -m "Automated Databricks notebook update"
             git push origin main
           else
-            echo "No notebook changes detected."
+            echo "No changes to commit."
           fi
