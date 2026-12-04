@@ -197,8 +197,7 @@ CREATE OR REPLACE VIEW
 {CATALOG}.{SECURE_SCHEMA}.secure_player_play AS
 
 WITH classified AS (
-    SELECT
-        *,
+    SELECT *,
         CASE
             WHEN UPPER(TRIM(team_abbr)) IN ({CA_TEAM_SQL})
                 THEN 'California'
@@ -206,25 +205,38 @@ WITH classified AS (
                 THEN 'Unknown'
             ELSE 'Non-California'
         END AS data_region
-
     FROM {CATALOG}.{SOURCE_SCHEMA}.silver_player_play
 )
 
 SELECT *
 FROM classified
-
 WHERE CASE
-    WHEN IS_ACCOUNT_GROUP_MEMBER('{NON_CA_GROUP}')
+    WHEN IS_MEMBER('{NON_CA_GROUP}')
         THEN data_region = 'Non-California'
-
-    WHEN IS_ACCOUNT_GROUP_MEMBER('{CA_GROUP}')
+    WHEN IS_MEMBER('{CA_GROUP}')
         THEN data_region IN ('California', 'Non-California')
-
     ELSE FALSE
 END
 """)
 
-print("Dynamic security view created successfully.")
+print("Production security view updated successfully.")
+
+# COMMAND ----------
+
+display(spark.sql(f"""
+SELECT *
+FROM {CATALOG}.{SECURE_SCHEMA}.secure_overview_kpis
+"""))
+
+display(spark.sql(f"""
+SELECT *
+FROM {CATALOG}.{SECURE_SCHEMA}.secure_regional_distribution
+"""))
+
+display(spark.sql(f"""
+SELECT *
+FROM {CATALOG}.{SECURE_SCHEMA}.secure_team_performance
+"""))
 
 # COMMAND ----------
 
