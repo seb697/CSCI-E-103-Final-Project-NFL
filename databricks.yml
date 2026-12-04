@@ -21,10 +21,9 @@ targets:
   dev:
     mode: development
     default: true
-
     workspace:
       host: https://dbc-a1f51a45-e23c.cloud.databricks.com
-      root_path: /Workspace/Shared/final_project_group_8/CSCI-E-103-Final-Project-NFL/.bundle/seb697@g.harvard.edu/${bundle.target}
+      root_path: ~/.bundle/${bundle.name}/${bundle.target}
 
     variables:
       catalog: final_project_group_8
