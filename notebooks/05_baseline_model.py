@@ -16,7 +16,7 @@
 # MAGIC
 # MAGIC **Resources**
 # MAGIC - [NFL Advanced Stats: How To Use Them and What They Mean](https://sumersports.com/the-zone/nfl-advanced-stats/)
-# MAGIC - [](https://nflanalytic.com/explainer-yac-over-expected.html)
+# MAGIC - [Yards After Catch Over Expected: Seperating teh Catcher from the Throw](https://nflanalytic.com/explainer-yac-over-expected.html)
 
 # COMMAND ----------
 

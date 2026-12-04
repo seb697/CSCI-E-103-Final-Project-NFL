@@ -178,3 +178,19 @@ print(f'Created jobn {job.job_id}: {ws.config.host}/jobs/{job.job_id}')
 # MAGIC FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring
 # MAGIC WHERE alert = true
 # MAGIC   AND run_date = (SELECT MAX(run_date) FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC Setting up the Slack webhook for notification.
+
+# COMMAND ----------
+
+# ws.secrets.create_scope(scope="soe_monitor")
+# ws.secrets.put_secret(scope="soe_monitor", key="slack_webhook",string_value="X")
+
+# COMMAND ----------
+
+import requests
+import polars from pl
+latest_error = pl
