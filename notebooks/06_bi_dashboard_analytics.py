@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC ### 05 — BI dashboard analytics
+# MAGIC ### 06 — BI dashboard analytics
 # MAGIC Gold-first reporting for NFL scouting. Includes WR and TE Combine participants; position filters distinguish them. Internal unrestricted reporting only. ML sections automatically skip missing dependencies. Minimum 30 routes for leaderboard and route comparisons is a proposed reporting threshold.
 # MAGIC
 # MAGIC ML sources are resolved from the default schema first, with project-schema fallback. Reporting views remain in the project schema. No ML tables are copied or modified.
@@ -111,8 +111,122 @@ display(spark.table('bi_gold_movement_comparison').limit(20))
 
 # COMMAND ----------
 
-spark.sql("CREATE OR REPLACE VIEW bi_gold_separation_bands AS WITH r AS (SELECT game_id,play_id,nfl_id,AVG(separation) AS separation FROM gold_wr_routes WHERE separation >= 0 GROUP BY 1,2,3), o AS (SELECT TRY_CAST(game_id AS BIGINT) AS game_id, TRY_CAST(play_id AS BIGINT) AS play_id,nfl_id, MAX(CASE LOWER(CAST(target AS STRING)) WHEN 'true' THEN 1 WHEN 'false' THEN 0 END) AS targeted, MAX(CASE WHEN pass_result='C' THEN 1 WHEN pass_result IN ('I','IN') THEN 0 END) AS caught FROM silver_player_play GROUP BY 1,2,3), b AS (SELECT CASE WHEN separation < 1 THEN 1 WHEN separation < 2 THEN 2 WHEN separation < 3 THEN 3 WHEN separation < 5 THEN 4 ELSE 5 END AS band_order, targeted,caught FROM r INNER JOIN o USING(game_id,play_id,nfl_id)) SELECT band_order, CASE band_order WHEN 1 THEN '0–1 yd' WHEN 2 THEN '1–2 yd' WHEN 3 THEN '2–3 yd' WHEN 4 THEN '3–5 yd' ELSE '5+ yd' END AS separation_band, COUNT(*) AS routes, COUNT(targeted) AS known_target_routes, SUM(targeted) AS targets, COUNT(CASE WHEN targeted=1 THEN caught END) AS known_target_outcomes, AVG(targeted)*100 AS target_rate_pct, AVG(CASE WHEN targeted=1 THEN caught END)*100 AS catch_rate_pct FROM b GROUP BY band_order")
-display(spark.table('bi_gold_separation_bands').limit(20))
+spark.sql("""
+CREATE OR REPLACE VIEW
+final_project_group_8.nfl_big_data_bowl_2027.bi_gold_separation_bands AS
+
+WITH eligible_routes AS (
+    SELECT
+        r.game_id,
+        r.play_id,
+        r.nfl_id,
+        r.separation,
+        p.target,
+        p.pass_result,
+
+        CASE
+            WHEN r.separation < 1 THEN 1
+            WHEN r.separation < 2 THEN 2
+            WHEN r.separation < 3 THEN 3
+            WHEN r.separation < 5 THEN 4
+            ELSE 5
+        END AS band_order
+
+    FROM final_project_group_8.nfl_big_data_bowl_2027.gold_wr_routes r
+
+    INNER JOIN
+        final_project_group_8.nfl_big_data_bowl_2027.silver_player_play p
+        ON r.game_id = p.game_id
+        AND r.play_id = p.play_id
+        AND r.nfl_id = p.nfl_id
+
+    WHERE r.separation IS NOT NULL
+        AND r.separation >= 0
+        AND p.play_nullified_by_penalty = 'N'
+),
+
+aggregated AS (
+    SELECT
+        band_order,
+
+        COUNT(*) AS routes,
+
+        COUNT_IF(target IS NOT NULL)
+            AS known_target_routes,
+
+        COUNT_IF(target = TRUE)
+            AS targets,
+
+        COUNT_IF(
+            target = TRUE
+            AND pass_result IN ('C', 'I', 'IN')
+        ) AS known_target_outcomes,
+
+        COUNT_IF(
+            target = TRUE
+            AND pass_result = 'C'
+        ) AS catches
+
+    FROM eligible_routes
+    GROUP BY band_order
+)
+
+SELECT
+    band_order,
+
+    CASE band_order
+        WHEN 1 THEN '0–1 yd'
+        WHEN 2 THEN '1–2 yd'
+        WHEN 3 THEN '2–3 yd'
+        WHEN 4 THEN '3–5 yd'
+        WHEN 5 THEN '5+ yd'
+    END AS separation_band,
+
+    routes,
+    known_target_routes,
+    targets,
+    known_target_outcomes,
+    catches,
+
+    100.0 * targets /
+        NULLIF(known_target_routes, 0)
+        AS target_rate_pct,
+
+    100.0 * catches /
+        NULLIF(known_target_outcomes, 0)
+        AS catch_rate_pct
+
+FROM aggregated
+""")
+
+display(spark.sql("""
+SELECT *
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_gold_separation_bands
+ORDER BY band_order
+"""))
+
+# COMMAND ----------
+
+display(spark.sql("""
+SELECT
+    SUM(routes) AS eligible_routes,
+    SUM(known_target_routes) AS known_target_routes,
+    SUM(targets) AS total_targets,
+    SUM(known_target_outcomes) AS known_target_outcomes,
+    SUM(catches) AS total_catches,
+
+    ROUND(
+        100.0 * SUM(targets) /
+        NULLIF(SUM(known_target_routes), 0), 2
+    ) AS overall_target_rate_pct,
+
+    ROUND(
+        100.0 * SUM(catches) /
+        NULLIF(SUM(known_target_outcomes), 0), 2
+    ) AS overall_catch_rate_pct
+
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_gold_separation_bands
+"""))
 
 # COMMAND ----------
 
@@ -147,13 +261,53 @@ else:
 
 # COMMAND ----------
 
-deps = ['ml_wr_separation_predictions']
-missing = [t for t in deps if t not in ml_sources]
-if missing:
-    print("Skipped bi_receiver_leaderboard: missing " + ", ".join(missing))
-else:
-    spark.sql(resolve_ml_sql('CREATE OR REPLACE VIEW bi_receiver_leaderboard AS\nSELECT nfl_id, display_name, draft_year, draft_overall_pick, combine_height, combine_weight, break_flow, soe_n AS total_routes, soe AS actual_soe, pred_soe_oof AS predicted_soe, pred_soe_holdout AS holdout_soe, error_oof AS prediction_error, model_version FROM ml_wr_separation_predictions'))
-    display(spark.table('bi_receiver_leaderboard').limit(20))
+spark.sql("""
+CREATE OR REPLACE VIEW
+final_project_group_8.nfl_big_data_bowl_2027.bi_receiver_leaderboard AS
+
+SELECT
+    nfl_id,
+    display_name,
+    draft_year,
+    draft_overall_pick,
+    combine_height,
+    combine_weight,
+    break_flow,
+
+    soe AS actual_soe,
+    soe_raw AS actual_soe_raw,
+    soe_n AS total_routes,
+
+    pred_soe_oof AS predicted_soe,
+    pred_soe AS scouting_predicted_soe,
+    pred_soe_oof AS oof_predicted_soe,
+    pred_soe_holdout AS holdout_predicted_soe,
+
+    error_oof AS prediction_error,
+    ABS(error_oof) AS absolute_prediction_error,
+
+    pred_soe_holdout - soe AS holdout_prediction_error,
+
+    model_version,
+
+    DENSE_RANK() OVER (
+        ORDER BY pred_soe DESC NULLS LAST
+    ) AS scouting_rank,
+
+    CASE
+        WHEN pred_soe_holdout IS NOT NULL THEN 'Holdout'
+        ELSE 'Non-Holdout'
+    END AS evaluation_group
+
+FROM final_project_group_8.default.ml_wr_separation_predictions
+""")
+
+display(spark.sql("""
+SELECT *
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_receiver_leaderboard
+ORDER BY scouting_rank
+LIMIT 10
+"""))
 
 # COMMAND ----------
 
@@ -177,13 +331,72 @@ else:
 
 # COMMAND ----------
 
-deps = ['ml_wr_model_results']
-missing = [t for t in deps if t not in ml_sources]
-if missing:
-    print("Skipped bi_model_comparison: missing " + ", ".join(missing))
-else:
-    spark.sql(resolve_ml_sql('CREATE OR REPLACE VIEW bi_model_comparison AS\nSELECT feature_set, model, params, cv_pearson, cv_rmse, test_pearson, test_rmse FROM ml_wr_model_results'))
-    display(spark.table('bi_model_comparison').limit(20))
+spark.sql("""
+CREATE OR REPLACE VIEW
+final_project_group_8.nfl_big_data_bowl_2027.bi_model_comparison AS
+
+WITH ranked AS (
+    SELECT
+        feature_set,
+        model,
+        params,
+        cv_pearson,
+        cv_rmse,
+        test_pearson,
+        test_rmse,
+
+        ROW_NUMBER() OVER (
+            PARTITION BY model, feature_set
+            ORDER BY cv_rmse ASC NULLS LAST, params
+        ) AS configuration_rank,
+
+        ROW_NUMBER() OVER (
+            PARTITION BY
+                CASE WHEN LOWER(model) = 'baseline'
+                     THEN 'baseline'
+                     ELSE 'candidate'
+                END
+            ORDER BY cv_rmse ASC NULLS LAST,
+                     model, feature_set, params
+        ) AS overall_rank
+
+    FROM final_project_group_8.default.ml_wr_model_results
+)
+
+SELECT *,
+    CASE
+        WHEN LOWER(model) = 'baseline' THEN 'Baseline'
+        WHEN overall_rank = 1 AND cv_rmse IS NOT NULL
+            THEN 'Champion'
+        WHEN configuration_rank = 1 AND cv_rmse IS NOT NULL
+            THEN 'Best Configuration'
+        ELSE 'Candidate'
+    END AS model_status
+
+FROM ranked
+""")
+
+display(spark.sql("""
+SELECT *
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_model_comparison
+ORDER BY cv_rmse ASC NULLS LAST
+"""))
+
+# COMMAND ----------
+
+display(spark.sql("""
+SELECT
+    model,
+    feature_set,
+    params,
+    cv_rmse,
+    cv_pearson,
+    test_rmse,
+    test_pearson,
+    model_status
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_model_comparison
+WHERE model_status = 'Champion'
+"""))
 
 # COMMAND ----------
 
@@ -227,3 +440,207 @@ display(spark.sql("""
     SHOW VIEWS IN final_project_group_8.nfl_big_data_bowl_2027
     LIKE 'bi_*'
 """))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## Pipeline Monitoring and Incremental Processing
+# MAGIC
+# MAGIC Monitor record counts, unique players, and data quality across
+# MAGIC the Bronze, Silver, and Gold layers to demonstrate how incremental
+# MAGIC data processing propagates through the lakehouse.
+
+# COMMAND ----------
+
+spark.sql("""
+CREATE OR REPLACE VIEW
+final_project_group_8.nfl_big_data_bowl_2027.bi_pipeline_overview AS
+
+SELECT
+    1 AS layer_order,
+    'Bronze' AS layer,
+    COUNT(*) AS total_records,
+    COUNT(DISTINCT nfl_id) AS unique_players
+FROM final_project_group_8.nfl_big_data_bowl_2027.bronze_players
+
+UNION ALL
+
+SELECT
+    2 AS layer_order,
+    'Silver' AS layer,
+    COUNT(*) AS total_records,
+    COUNT(DISTINCT nfl_id) AS unique_players
+FROM final_project_group_8.nfl_big_data_bowl_2027.silver_players
+
+UNION ALL
+
+SELECT
+    3 AS layer_order,
+    'Gold' AS layer,
+    COUNT(*) AS total_records,
+    COUNT(DISTINCT nfl_id) AS unique_players
+FROM final_project_group_8.nfl_big_data_bowl_2027.players_dim
+""")
+
+display(spark.sql("""
+SELECT *
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_pipeline_overview
+ORDER BY layer_order
+"""))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Incremental Player Monitoring
+# MAGIC
+# MAGIC Track simulated incremental player inserts and updates
+# MAGIC across the Silver and Gold layers to verify that incoming
+# MAGIC records propagate through the lakehouse.
+
+# COMMAND ----------
+
+spark.sql("""
+CREATE OR REPLACE VIEW
+final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_players AS
+
+WITH expected AS (
+    SELECT * FROM VALUES
+        (55867, 'Day 2', 'Update'),
+        (60001, 'Day 2', 'Insert'),
+        (55870, 'Day 3', 'Update'),
+        (60002, 'Day 3', 'Insert')
+    AS t(nfl_id, batch, expected_operation)
+)
+
+SELECT
+    e.nfl_id,
+    e.batch,
+    e.expected_operation,
+    s.display_name,
+    s.nfl_position,
+
+    CASE WHEN s.nfl_id IS NOT NULL
+        THEN 'Present'
+        ELSE 'Missing'
+    END AS silver_status,
+
+    CASE WHEN g.nfl_id IS NOT NULL
+        THEN 'Present'
+        ELSE 'Missing'
+    END AS gold_status
+
+FROM expected e
+
+LEFT JOIN
+final_project_group_8.nfl_big_data_bowl_2027.silver_players s
+    ON e.nfl_id = s.nfl_id
+
+LEFT JOIN
+final_project_group_8.nfl_big_data_bowl_2027.players_dim g
+    ON e.nfl_id = g.nfl_id
+""")
+
+display(spark.sql("""
+SELECT *
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_players
+ORDER BY batch, nfl_id
+"""))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Pipeline Data Quality Monitoring
+# MAGIC
+# MAGIC Monitor duplicate player identifiers and missing IDs across
+# MAGIC the Bronze, Silver, and Gold layers. Bronze retains incoming
+# MAGIC records, while Silver and Gold should maintain unique player
+# MAGIC identifiers following incremental upsert processing.
+
+# COMMAND ----------
+
+spark.sql("""
+CREATE OR REPLACE VIEW
+final_project_group_8.nfl_big_data_bowl_2027.bi_pipeline_data_quality AS
+
+WITH layer_metrics AS (
+
+    SELECT
+        1 AS layer_order,
+        'Bronze' AS layer,
+        COUNT(*) AS total_records,
+        COUNT(DISTINCT nfl_id) AS unique_players,
+        COUNT(nfl_id) - COUNT(DISTINCT nfl_id)
+            AS duplicate_records,
+        COUNT_IF(nfl_id IS NULL) AS null_ids
+    FROM final_project_group_8.nfl_big_data_bowl_2027.bronze_players
+
+    UNION ALL
+
+    SELECT
+        2 AS layer_order,
+        'Silver' AS layer,
+        COUNT(*) AS total_records,
+        COUNT(DISTINCT nfl_id) AS unique_players,
+        COUNT(nfl_id) - COUNT(DISTINCT nfl_id)
+            AS duplicate_records,
+        COUNT_IF(nfl_id IS NULL) AS null_ids
+    FROM final_project_group_8.nfl_big_data_bowl_2027.silver_players
+
+    UNION ALL
+
+    SELECT
+        3 AS layer_order,
+        'Gold' AS layer,
+        COUNT(*) AS total_records,
+        COUNT(DISTINCT nfl_id) AS unique_players,
+        COUNT(nfl_id) - COUNT(DISTINCT nfl_id)
+            AS duplicate_records,
+        COUNT_IF(nfl_id IS NULL) AS null_ids
+    FROM final_project_group_8.nfl_big_data_bowl_2027.players_dim
+)
+
+SELECT *,
+    ROUND(
+        100.0 * duplicate_records / NULLIF(total_records, 0),
+        2
+    ) AS duplicate_rate_pct,
+
+    CASE
+        WHEN total_records = 0 THEN 'FAIL'
+        WHEN null_ids > 0 THEN 'FAIL'
+        WHEN layer = 'Bronze' AND duplicate_records > 0
+            THEN 'EXPECTED'
+        WHEN duplicate_records > 0 THEN 'FAIL'
+        ELSE 'PASS'
+    END AS dq_status
+
+FROM layer_metrics
+""")
+
+display(spark.sql("""
+SELECT *
+FROM final_project_group_8.nfl_big_data_bowl_2027.bi_pipeline_data_quality
+ORDER BY layer_order
+"""))
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC #### Automated Dashboard Refresh
+# MAGIC
+# MAGIC The NFL Scouting Intelligence dashboard is configured
+# MAGIC to refresh daily at 8:00 AM Eastern Time using
+# MAGIC Databricks AI/BI dashboard scheduling.
+# MAGIC
+# MAGIC Each scheduled refresh executes the SQL queries
+# MAGIC underlying the dashboard datasets, ensuring that
+# MAGIC the visualizations reflect the latest available
+# MAGIC Silver, Gold, and ML table contents.
+# MAGIC
+# MAGIC The Kaggle source dataset is static. Incremental
+# MAGIC processing is demonstrated through simulated daily
+# MAGIC player inserts and updates using Auto Loader,
+# MAGIC Structured Streaming, and Delta MERGE operations.
+# MAGIC
+# MAGIC The dashboard refresh does not require full source
+# MAGIC reingestion or model retraining.
