@@ -192,5 +192,24 @@ print(f'Created jobn {job.job_id}: {ws.config.host}/jobs/{job.job_id}')
 # COMMAND ----------
 
 import requests
-import polars from pl
-latest_error = pl
+import polars as pl
+
+latest_error = pl.from_pandas(spark.sql(f"""
+                              SELECT run_date, check_type, check_name,
+                              value,
+                              threshold,
+                              alert,
+                              details
+                              FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring
+                              WHERE run_date = (SELECT MAX(run_date) FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring)
+                              """).toPandas())
+error = latest_error.filter(p.col("alert"))
+run_date = str(latest_error["run_date"][0])
+
+if error.height > 0:
+    lines = [f" *{r['check_name']}* ({r['check_type']}): {r['value']:.3f} vs threshold {r['threshold']:.3f}\n   {r['details']}"
+             for r in error.rows(named=True)]
+    text = (f":rotating_light: *WR separation model: {error.height} drift check(s) failed* ({run_date})\n"
+            + "\n".join(lines))
+else:
+    text = f":white_check_mark: WR separation model: all {latest_error.height} drift checks passed ({run_date})"
