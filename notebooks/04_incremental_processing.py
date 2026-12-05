@@ -7,10 +7,10 @@ spark.sql('CREATE VOLUME IF NOT EXISTS final_project_group_8.nfl_big_data_bowl_2
 
 # COMMAND ----------
 
-volume_path = "/Volumes/final_project_group_8/nfl_big_data_bowl_2027/incremental_files/"
+#volume_path = "/Volumes/final_project_group_8/nfl_big_data_bowl_2027/incremental_files/"
+volume_path = "/Workspace/Users/62342a02-f53a-469b-a633-d0b6894d2f2b/.bundle/nfl_big_data_bowl_2027/dev/files/source/"
 
 # COMMAND ----------
-
 
 columns = [
     "nfl_id", "display_name", "draft_year", "nfl_position",
@@ -39,6 +39,7 @@ day3_data = [
 df_day2 = spark.createDataFrame(day2_data, columns)
 df_day3 = spark.createDataFrame(day3_data, columns)
 
+
 # COMMAND ----------
 
 import pandas as pd
@@ -66,11 +67,35 @@ df_incremental = (
 
 # COMMAND ----------
 
+# MAGIC %sql
+# MAGIC select * from bronze_players
+
+# COMMAND ----------
+
+# DBTITLE 1,Incremental write players to bronze (schema-aligned)
 if "_rescued_data" not in spark.table("bronze_players").columns:
     spark.sql("ALTER TABLE bronze_players ADD COLUMN _rescued_data STRING")
 
+bronze_df = (
+    df_incremental
+    .where("nfl_id IS NOT NULL")
+    .selectExpr(
+        "CAST(nfl_id AS INT) AS nfl_id",
+        "display_name",
+        "CAST(draft_year AS INT) AS draft_year",
+        "nfl_position",
+        "to_date(birth_date, 'd/M/yyyy') AS birth_date",
+        "college_name",
+        "college_conference",
+        "draft_round",
+        "draft_pick_within_round",
+        "draft_overall_pick",
+        "_rescued_data",
+    )
+)
+
 bronze_query = (
-    df_incremental.writeStream
+    bronze_df.writeStream
     .format("delta")
     .outputMode("append")
     .option("checkpointLocation", volume_path + "_bronze_checkpoint")
@@ -100,6 +125,7 @@ def upsert_players(batch_df, batch_id):
 
 # COMMAND ----------
 
+# DBTITLE 1,Incremental upsert players to silver (volume checkpoint)
 bronze_stream = (
     spark.readStream.table("bronze_players")
     .dropDuplicates(["nfl_id"])
@@ -115,7 +141,7 @@ bronze_stream = (
 silver_query = (
     bronze_stream.writeStream
     .foreachBatch(upsert_players)
-    .option("checkpointLocation", volume_path + "_silver_checkpoint")
+    .option("checkpointLocation", "/Volumes/final_project_group_8/nfl_big_data_bowl_2027/incremental_files/_silver_checkpoint")
     .trigger(availableNow=True)
     .start()
 )
@@ -124,26 +150,41 @@ silver_query.awaitTermination()
 
 # COMMAND ----------
 
-# DBTITLE 1,Repair: re-apply latest incremental rows to silver
-latest_updates = (
-    spark.read
-    .option("header", "true")
-    .csv([volume_path + "players_day2.csv", volume_path + "players_day3.csv"])
-    .selectExpr(
-        "CAST(nfl_id AS INT) AS nfl_id",
-        "display_name",
-        "CAST(draft_year AS INT) AS draft_year",
-        "nfl_position",
-        "CAST(birth_date AS DATE) AS birth_date",
-        "college_name",
-        "college_conference",
-        "CAST(NULLIF(draft_round, 'NA') AS INT) AS draft_round",
-        "CAST(NULLIF(draft_pick_within_round, 'NA') AS INT) AS draft_pick_within_round",
-        "CAST(NULLIF(draft_overall_pick, 'NA') AS INT) AS draft_overall_pick"
-    )
+# DBTITLE 1,Repair: re-apply all incremental day files to silver
+import re
+
+incremental_dir = "/Volumes/final_project_group_8/nfl_big_data_bowl_2027/incremental_files/"
+
+day_files = sorted(
+    [f.path for f in dbutils.fs.ls(incremental_dir)
+     if re.fullmatch(r"players_day\d+\.csv", f.name)],
+    key=lambda path: int(re.search(r"day(\d+)\.csv", path).group(1))
 )
 
-upsert_players(latest_updates, 0)
+if not day_files:
+    print(f"No players_day*.csv files found in {incremental_dir}")
+
+for path in day_files:
+    day_updates = (
+        spark.read
+        .option("header", "true")
+        .csv(path)
+        .selectExpr(
+            "CAST(nfl_id AS INT) AS nfl_id",
+            "display_name",
+            "CAST(draft_year AS INT) AS draft_year",
+            "nfl_position",
+            "CAST(birth_date AS DATE) AS birth_date",
+            "college_name",
+            "college_conference",
+            "CAST(NULLIF(draft_round, 'NA') AS INT) AS draft_round",
+            "CAST(NULLIF(draft_pick_within_round, 'NA') AS INT) AS draft_pick_within_round",
+            "CAST(NULLIF(draft_overall_pick, 'NA') AS INT) AS draft_overall_pick"
+        )
+    )
+
+    upsert_players(day_updates, 0)
+    print(f"Re-applied {path.rsplit('/', 1)[-1]} to silver_players")
 
 # COMMAND ----------
 

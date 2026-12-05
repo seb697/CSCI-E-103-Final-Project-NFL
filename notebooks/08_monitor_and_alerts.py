@@ -35,19 +35,18 @@ from databricks.sdk.service import jobs
 
 ws = WorkspaceClient()
 model_path = "/Workspace/Shared/final_project_group_8/05_baseline_model"
-job = ws.jobs.create(
+monitor_path = "/Workspace/Shared/final_project_group_8/08_monitor_and_alerts"
+jobs = ws.jobs.reset(job_id=1000610173367074, new_settings=jobs.JobSettings(
     name="soe_wr_model_and_monitoring",
     tasks=[
-        jobs.Task(
-            task_key="soe_wr_model",
-            notebook_task=jobs.NotebookTask(notebook_path=model_path)
-        )
+        jobs.Task(task_key="soe_wr_model",
+                  notebook_task=jobs.NotebookTask(notebook_path=model_path)),
+        jobs.Task(task_key="soe_wr_monitor",
+                  depends_on=[jobs.TaskDependency(task_key="soe_wr_model")],
+                  notebook_task=jobs.NotebookTask(notebook_path=monitor_path)),
     ],
-    schedule=jobs.CronSchedule(
-        quartz_cron_expression = "0 0 6 15 3 ?", # Run at the end of the  NFL Combine and before the NFL Draft in April
-        timezone_id = "America/New_York"
-    )
-)
+    schedule=jobs.CronSchedule(quartz_cron_expression="0 0 6 15 3 ?", timezone_id="America/New_York"),
+))
 
 print(f'Created jobn {job.job_id}: {ws.config.host}/jobs/{job.job_id}')
 
@@ -71,7 +70,7 @@ print(f'Created jobn {job.job_id}: {ws.config.host}/jobs/{job.job_id}')
 # MAGIC   alert      BOOLEAN,
 # MAGIC   details    STRING
 # MAGIC );
-# MAGIC
+# MAGIC DELETE FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring WHERE run_date = current_date();
 # MAGIC INSERT INTO final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring
 # MAGIC WITH mt AS (
 # MAGIC   SELECT combine_height, combine_weight, forty, ten_yd_split, vertical, broad_jump,
@@ -191,6 +190,10 @@ print(f'Created jobn {job.job_id}: {ws.config.host}/jobs/{job.job_id}')
 
 # COMMAND ----------
 
+# MAGIC %pip install polars
+
+# COMMAND ----------
+
 import requests
 import polars as pl
 
@@ -203,7 +206,8 @@ latest_error = pl.from_pandas(spark.sql(f"""
                               FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring
                               WHERE run_date = (SELECT MAX(run_date) FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_monitoring)
                               """).toPandas())
-error = latest_error.filter(p.col("alert"))
+
+error = latest_error.filter(pl.col("alert"))
 run_date = str(latest_error["run_date"][0])
 
 if error.height > 0:
@@ -213,3 +217,10 @@ if error.height > 0:
             + "\n".join(lines))
 else:
     text = f":white_check_mark: WR separation model: all {latest_error.height} drift checks passed ({run_date})"
+
+# Notify in slack
+
+webhook = dbutils.secrets.get(scope="soe_monitor", key="slack_webhook")
+resp = requests.post(webhook, json={"text": text}, timeout=10)
+print('Slack Status on message:', resp.status_code, resp.text)
+print(text)
