@@ -647,125 +647,16 @@ ORDER BY layer_order
 
 # COMMAND ----------
 
-CATALOG = "final_project_group_8"
-SCHEMA = "nfl_big_data_bowl_2027"
-
-display(spark.sql(f"""
-SHOW TABLES IN {CATALOG}.{SCHEMA}
-"""))
-
-# COMMAND ----------
-
 # MAGIC %md
-# MAGIC ## Consolidated Incremental Pipeline Monitoring
-# MAGIC
-# MAGIC Monitor incremental ingestion across all seven NFL source
-# MAGIC entities, including table availability, ingestion metadata,
-# MAGIC record counts and data quality across the lakehouse.
+# MAGIC ## Consolidated Production Monitoring
+# MAGIC Run after the final Bronze, Silver, Gold and ML tables are published. Live views use permanent tables only. Historical comparison is a fixed point-in-time snapshot, not proof of merge success.
 
 # COMMAND ----------
 
 CATALOG = "final_project_group_8"
 SCHEMA = "nfl_big_data_bowl_2027"
 BASE = f"{CATALOG}.{SCHEMA}"
-
-entities = [
-    "players",
-    "games",
-    "player_play",
-    "player_career_successes",
-    "combine_results",
-    "combine_tracking",
-    "game_tracking"
-]
-
-available_tables = {
-    row.tableName
-    for row in spark.sql(f"SHOW TABLES IN {BASE}").collect()
-}
-
-results = []
-
-for entity in entities:
-    for layer in ["bronze", "silver"]:
-        for suffix in ["", "_1"]:
-
-            table_name = f"{layer}_{entity}{suffix}"
-            exists = table_name in available_tables
-
-            columns = (
-                spark.table(f"{BASE}.{table_name}").columns
-                if exists else []
-            )
-
-            metadata = [
-                col for col in columns
-                if any(term in col.lower() for term in [
-                    "ingest",
-                    "source_file",
-                    "batch",
-                    "updated_at",
-                    "created_at"
-                ])
-            ]
-
-            results.append((
-                entity,
-                layer,
-                "Incremental" if suffix else "Main",
-                table_name,
-                "Available" if exists else "Not Found",
-                ", ".join(metadata) or "None"
-            ))
-
-inventory_df = spark.createDataFrame(
-    results,
-    """
-    entity STRING,
-    layer STRING,
-    table_type STRING,
-    table_name STRING,
-    table_status STRING,
-    metadata_columns STRING
-    """
-)
-
-display(inventory_df)
-
-# COMMAND ----------
-
-gold_tables = [
-    "players_dim",
-    "games_dim",
-    "gold_wr_routes",
-    "gold_wr_routes_sree",
-    "gold_wr_combine_break_attempts",
-    "gold_wr_combine_break__profile",
-    "gold_wr_nfl_games_break_attempts"
-]
-
-gold_results = []
-
-for table in gold_tables:
-    for suffix in ["", "_1"]:
-
-        table_name = f"{table}{suffix}"
-        exists = table_name in available_tables
-
-        gold_results.append((
-            table_name,
-            "Incremental" if suffix else "Main",
-            "Available" if exists else "Not Found"
-        ))
-
-display(spark.createDataFrame(
-    gold_results,
-    """
-    table_name STRING,
-    table_type STRING,
-    table_status STRING
-    """
-))
+entities = ["players", "games", "player_play", "player_career_successes", "combine_results", "combine_tracking", "game_tracking"]
 
 # COMMAND ----------
 
@@ -773,34 +664,15 @@ pipeline_queries = []
 
 for entity in entities:
     for layer in ["bronze", "silver"]:
-        for suffix in ["", "_1"]:
-
-            table_name = f"{layer}_{entity}{suffix}"
-            table_type = "Incremental" if suffix else "Main"
-
-            if table_name in available_tables:
-                query = f"""
-                    SELECT
-                        '{entity}' AS entity,
-                        '{layer.title()}' AS layer,
-                        '{table_type}' AS table_type,
-                        '{table_name}' AS table_name,
-                        COUNT(*) AS total_records,
-                        'Available' AS table_status
-                    FROM {BASE}.{table_name}
-                """
-            else:
-                query = f"""
-                    SELECT
-                        '{entity}' AS entity,
-                        '{layer.title()}' AS layer,
-                        '{table_type}' AS table_type,
-                        '{table_name}' AS table_name,
-                        CAST(NULL AS BIGINT) AS total_records,
-                        'Not Found' AS table_status
-                """
-
-            pipeline_queries.append(query)
+        table_name = f"{layer}_{entity}"
+        table_type = "Main"
+        query = f"""
+        SELECT '{entity}' AS entity, '{layer.title()}' AS layer,
+               'Main' AS table_type, '{table_name}' AS table_name,
+               COUNT(*) AS total_records, 'Available' AS table_status
+        FROM {BASE}.{table_name}
+        """
+        pipeline_queries.append(query)
 
 spark.sql(f"""
 CREATE OR REPLACE VIEW
@@ -819,35 +691,35 @@ ORDER BY entity, layer, table_type
 ingestion_queries = []
 
 for entity in entities:
-    for suffix in ["", "_1"]:
 
-        table_name = f"bronze_{entity}{suffix}"
-        table_type = "Incremental" if suffix else "Main"
+    table_name = f"bronze_{entity}"
+    table_type = "Main"
 
-        if table_name not in available_tables:
-            continue
 
-        columns = spark.table(
-            f"{BASE}.{table_name}"
-        ).columns
+    columns = spark.table(
+        f"{BASE}.{table_name}"
+    ).columns
 
-        if "_ingested_at" in columns and "_source_file" in columns:
+    if "_ingested_at" in columns and "_source_file" in columns:
 
-            ingestion_queries.append(f"""
-                SELECT
-                    '{entity}' AS entity,
-                    '{table_type}' AS table_type,
-                    '{table_name}' AS table_name,
-                    COUNT(*) AS total_records,
-                    COUNT(DISTINCT _source_file) AS source_files,
-                    MIN(TRY_CAST(_ingested_at AS TIMESTAMP))
-                        AS first_ingestion,
-                    MAX(TRY_CAST(_ingested_at AS TIMESTAMP))
-                        AS latest_ingestion,
-                    COUNT_IF(_ingested_at IS NULL)
-                        AS missing_ingestion_timestamps
-                FROM {BASE}.{table_name}
-            """)
+        ingestion_queries.append(f"""
+            SELECT
+                '{entity}' AS entity,
+                '{table_type}' AS table_type,
+                '{table_name}' AS table_name,
+                COUNT(*) AS total_records,
+                COUNT(DISTINCT _source_file) AS source_files,
+                MIN(TRY_CAST(_ingested_at AS TIMESTAMP))
+                    AS first_ingestion,
+                MAX(TRY_CAST(_ingested_at AS TIMESTAMP))
+                    AS latest_ingestion,
+                COUNT_IF(_ingested_at IS NULL)
+                    AS missing_ingestion_timestamps
+            FROM {BASE}.{table_name}
+        """)
+
+if not ingestion_queries:
+    ingestion_queries.append("SELECT CAST(NULL AS STRING) AS entity, CAST(NULL AS STRING) AS table_type, CAST(NULL AS STRING) AS table_name, CAST(NULL AS BIGINT) AS total_records, CAST(NULL AS BIGINT) AS source_files, CAST(NULL AS TIMESTAMP) AS first_ingestion, CAST(NULL AS TIMESTAMP) AS latest_ingestion, CAST(NULL AS BIGINT) AS missing_ingestion_timestamps WHERE FALSE")
 
 spark.sql(f"""
 CREATE OR REPLACE VIEW
@@ -863,42 +735,9 @@ ORDER BY latest_ingestion DESC
 
 # COMMAND ----------
 
-key_results = []
-
-for entity in entities:
-    for suffix in ["", "_1"]:
-
-        table_name = f"silver_{entity}{suffix}"
-
-        if table_name in available_tables:
-
-            columns = spark.table(
-                f"{BASE}.{table_name}"
-            ).columns
-
-            key_results.append((
-                entity,
-                table_name,
-                ", ".join(columns)
-            ))
-
-display(spark.createDataFrame(
-    key_results,
-    """
-    entity STRING,
-    table_name STRING,
-    available_columns STRING
-    """
-))
-
-# COMMAND ----------
-
 # MAGIC %md
-# MAGIC ### Consolidated Silver Data Quality
-# MAGIC
-# MAGIC Validate business key uniqueness and completeness across
-# MAGIC all seven source entities in the main and incremental
-# MAGIC Silver tables.
+# MAGIC ## Consolidated Silver Data Quality
+# MAGIC Combine tracking uses the original proposed key; REVIEW is retained pending grain confirmation.
 
 # COMMAND ----------
 
@@ -930,44 +769,41 @@ business_keys = {
 dq_queries = []
 
 for entity, keys in business_keys.items():
-    for suffix in ["", "_1"]:
 
-        table_name = f"silver_{entity}{suffix}"
-        table_type = "Incremental" if suffix else "Main"
+    table_name = f"silver_{entity}"
+    table_type = "Main"
 
-        if table_name not in available_tables:
-            continue
 
-        key_expression = ", ".join(
-            f"`{key}`" for key in keys
-        )
+    key_expression = ", ".join(
+        f"`{key}`" for key in keys
+    )
 
-        null_condition = " OR ".join(
-            f"`{key}` IS NULL" for key in keys
-        )
+    null_condition = " OR ".join(
+        f"`{key}` IS NULL" for key in keys
+    )
 
-        dq_queries.append(f"""
-            SELECT
-                '{entity}' AS entity,
-                '{table_type}' AS table_type,
-                '{table_name}' AS table_name,
-                '{", ".join(keys)}' AS business_key,
+    dq_queries.append(f"""
+        SELECT
+            '{entity}' AS entity,
+            '{table_type}' AS table_type,
+            '{table_name}' AS table_name,
+            '{", ".join(keys)}' AS business_key,
 
-                COUNT(*) AS total_records,
+            COUNT(*) AS total_records,
 
-                COUNT_IF({null_condition})
-                    AS null_key_records,
+            COUNT_IF({null_condition})
+                AS null_key_records,
 
-                COUNT_IF(NOT ({null_condition}))
-                    - COUNT(DISTINCT
-                        CASE
-                            WHEN NOT ({null_condition})
-                            THEN STRUCT({key_expression})
-                        END
-                    ) AS duplicate_records
+            COUNT_IF(NOT ({null_condition}))
+                - COUNT(DISTINCT
+                    CASE
+                        WHEN NOT ({null_condition})
+                        THEN STRUCT({key_expression})
+                    END
+                ) AS duplicate_records
 
-            FROM {BASE}.{table_name}
-        """)
+        FROM {BASE}.{table_name}
+    """)
 
 spark.sql(f"""
 CREATE OR REPLACE VIEW
@@ -1002,81 +838,40 @@ ORDER BY entity, table_type
 
 # COMMAND ----------
 
-spark.sql(f"""
-CREATE OR REPLACE VIEW
-{BASE}.bi_incremental_record_comparison AS
-
-WITH counts AS (
-    SELECT
-        entity,
-        layer,
-
-        MAX(CASE
-            WHEN table_type = 'Main'
-            THEN total_records
-        END) AS main_records,
-
-        MAX(CASE
-            WHEN table_type = 'Incremental'
-            THEN total_records
-        END) AS incremental_records
-
-    FROM {BASE}.bi_incremental_pipeline_status
-
-    GROUP BY entity, layer
-)
-
-SELECT
-    *,
-    incremental_records - main_records
-        AS record_difference,
-
-    CASE
-        WHEN incremental_records IS NULL
-            THEN 'No Separate Incremental Table'
-
-        WHEN main_records IS NULL
-            THEN 'Main Table Missing'
-
-        WHEN incremental_records = main_records
-            THEN 'Counts Match'
-
-        ELSE 'Counts Differ'
-    END AS comparison_status
-
-FROM counts
-""")
-
-display(spark.sql(f"""
-SELECT *
-FROM {BASE}.bi_incremental_record_comparison
-ORDER BY entity, layer
-"""))
+# MAGIC %md
+# MAGIC ## Historical Incremental Comparison
+# MAGIC
+# MAGIC Preserve the existing snapshot. If a full schema reset removes it, restore the exact 14 observed rows captured on December 6, 2026 at 21:49:41.265 UTC. These are historical counts, not live ingestion metrics.
 
 # COMMAND ----------
 
-CATALOG = "final_project_group_8"
-SCHEMA = "nfl_big_data_bowl_2027"
-BASE = f"{CATALOG}.{SCHEMA}"
-
 spark.sql(f"""
-CREATE TABLE IF NOT EXISTS
-{BASE}.bi_incremental_comparison_snapshot
-USING DELTA
-AS
-SELECT
-    *,
-    CURRENT_TIMESTAMP() AS snapshot_timestamp
-FROM {BASE}.bi_incremental_record_comparison
+CREATE TABLE IF NOT EXISTS {BASE}.bi_incremental_comparison_snapshot
+USING DELTA AS
+SELECT entity, layer, CAST(main_records AS BIGINT) AS main_records,
+       CAST(incremental_records AS BIGINT) AS incremental_records,
+       CAST(incremental_records - main_records AS BIGINT) AS record_difference,
+       CASE WHEN incremental_records IS NULL THEN 'No Separate Incremental Table'
+            WHEN incremental_records = main_records THEN 'Counts Match'
+            ELSE 'Counts Differ' END AS comparison_status,
+       CAST('2026-12-06T21:49:41.265+00:00' AS TIMESTAMP) AS snapshot_timestamp
+FROM VALUES
+        ('players', 'Bronze', 1024, NULL),
+        ('players', 'Silver', 512, NULL),
+        ('games', 'Bronze', 1002, 1677),
+        ('games', 'Silver', 1002, 1002),
+        ('player_play', 'Bronze', 314197, 314202),
+        ('player_play', 'Silver', 314197, 314199),
+        ('player_career_successes', 'Bronze', 510, 1026),
+        ('player_career_successes', 'Silver', 510, 510),
+        ('combine_results', 'Bronze', 510, NULL),
+        ('combine_results', 'Silver', 510, NULL),
+        ('combine_tracking', 'Bronze', 463189, 463287),
+        ('combine_tracking', 'Silver', 463189, 463238),
+        ('game_tracking', 'Bronze', 22654290, 22654561),
+        ('game_tracking', 'Silver', 22654290, 22654374)
+AS historical(entity, layer, main_records, incremental_records)
 """)
-
-display(spark.sql(f"""
-SELECT *
-FROM {BASE}.bi_incremental_comparison_snapshot
-"""))
-
-# COMMAND ----------
-
 spark.sql(f"""
 CREATE OR REPLACE VIEW
 {BASE}.bi_incremental_record_comparison AS
@@ -1084,3 +879,14 @@ CREATE OR REPLACE VIEW
 SELECT *
 FROM {BASE}.bi_incremental_comparison_snapshot
 """)
+display(spark.sql(f"SELECT * FROM {BASE}.bi_incremental_record_comparison ORDER BY entity, layer"))
+
+# COMMAND ----------
+
+# Validate the four monitoring views and check direct dependencies.
+import re
+for view in ["bi_incremental_pipeline_status", "bi_incremental_ingestion_activity", "bi_incremental_data_quality", "bi_incremental_record_comparison"]:
+    definition = spark.sql(f"SHOW CREATE TABLE {BASE}.{view}").first()[0]
+    assert not re.search(r"\b(?:bronze|silver|gold)_[a-z0-9_]+_1\b", definition, re.I), view
+    print(f"{view}: no temporary table references")
+    display(spark.sql(f"SELECT * FROM {BASE}.{view} LIMIT 20"))

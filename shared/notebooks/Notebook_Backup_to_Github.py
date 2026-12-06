@@ -1,12 +1,20 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC ### **Notebook Backup to GitHub**
+# MAGIC ##**Databricks Notebook and Dashboard Backup to GitHub**
 # MAGIC
-# MAGIC This script automates the backup and synchronization of Databricks notebooks between the Databricks workspace and a designated GitHub repository. It exports notebooks from a specified source directory, creates or updates copies in a destination workspace directory, and automatically assigns the appropriate file extensions based on the notebook language (Python, SQL, Scala, or R).
+# MAGIC This script automatically backs up Databricks notebooks and dashboards from two workspace locations:
+# MAGIC - /Workspace/Shared/final_project_group_8
+# MAGIC - /Workspace/Users/sos069@g.harvard.edu
 # MAGIC
-# MAGIC Using the GitHub REST API, the script compares notebook contents with existing repository files to identify new, modified, and obsolete notebooks. All detected changes are consolidated into a single Git commit and pushed to the specified GitHub branch. It also includes secure authentication through Databricks Secrets, retry handling for temporary API failures, and branch consistency checks to prevent conflicts during synchronization.
-# MAGIC
-# MAGIC Overall, this solution provides an automated and efficient approach to notebook backup, version control, and synchronization, ensuring that the latest Databricks notebook versions are maintained in GitHub while preserving their change history.
+# MAGIC What the Script Does
+# MAGIC - Scans folders recursively: Finds all notebooks and dashboards, including those in subfolders.
+# MAGIC - Excludes the GitHub folder: Prevents the existing backup repository from being backed up again.
+# MAGIC - Backs up notebooks: Exports notebooks in their original programming languages (Python, SQL, Scala and R).
+# MAGIC - Backs up dashboards: Exports dashboard definitions as .lvdash.json files.
+# MAGIC - Preserves folder structure: Maintains the original organization of files and subfolders.
+# MAGIC - Updates Databricks backup: Copies the exported files into a dedicated backup directory.
+# MAGIC - Synchronizes with GitHub: Uploads new and modified files to the repository.
+# MAGIC - Avoids unnecessary commits: Only creates a GitHub commit when changes are detected.
 
 # COMMAND ----------
 
