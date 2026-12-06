@@ -1,0 +1,716 @@
+{
+  "datasets": [
+    {
+      "name": "8cdb760f",
+      "displayName": "secure_overview_kpis",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.bi_secure.secure_overview_kpis",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "83a1b7ea",
+      "displayName": "secure_player_play",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.bi_secure.secure_player_play",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "99d738af",
+      "displayName": "secure_regional_distribution",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.bi_secure.secure_regional_distribution",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "9e19e020",
+      "displayName": "secure_team_performance",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.bi_secure.secure_team_performance",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "426b1f93",
+      "displayName": "Regional Access Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "9a73dce3",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## Regional Access Control"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "0605e5cc",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "This dashboard demonstrates geographic role-based access control using Databricks Unity Catalog and dynamic SQL views.\n",
+                    "\n",
+                    "California analysts are authorized to access all classified NFL team records, while non-California analysts are restricted to records associated with teams outside California.\n",
+                    "\n",
+                    "All metrics and visualizations are calculated after row-level security restrictions are applied. Users without authorized regional group membership receive no data.\n",
+                    "\n",
+                    "California team codes: LA, LAR, LAC, and SF."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "authorized-records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8cdb760f",
+                  "fields": [
+                    {
+                      "name": "sum(total_records)",
+                      "expression": "SUM(`total_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Authorized Records",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_records)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "924ab3ea",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8cdb760f",
+                  "fields": [
+                    {
+                      "name": "sum(unique_players)",
+                      "expression": "SUM(`unique_players`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Authorized Players",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(unique_players)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "b8994055",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8cdb760f",
+                  "fields": [
+                    {
+                      "name": "sum(unique_games)",
+                      "expression": "SUM(`unique_games`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Authorized Games",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(unique_games)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "223f1929",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8cdb760f",
+                  "fields": [
+                    {
+                      "name": "sum(unique_team_codes)",
+                      "expression": "SUM(`unique_team_codes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Authorized Team Codes",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(unique_team_codes)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "76f244a9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8cdb760f",
+                  "fields": [
+                    {
+                      "name": "sum(california_records)",
+                      "expression": "SUM(`california_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "California Records",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(california_records)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "830bbcf3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "8cdb760f",
+                  "fields": [
+                    {
+                      "name": "sum(non_california_records)",
+                      "expression": "SUM(`non_california_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Non-California Records",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(non_california_records)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 6,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "regional-data-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "99d738af",
+                  "fields": [
+                    {
+                      "name": "countdistinct(data_region)",
+                      "expression": "COUNT(DISTINCT `data_region`)"
+                    },
+                    {
+                      "name": "data_region",
+                      "expression": "`data_region`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Regional Data Distribution",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "countdistinct(data_region)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "data_region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "authorized-records-team",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9e19e020",
+                  "fields": [
+                    {
+                      "name": "data_region",
+                      "expression": "`data_region`"
+                    },
+                    {
+                      "name": "team_abbr",
+                      "expression": "`team_abbr`"
+                    },
+                    {
+                      "name": "sum(total_records)",
+                      "expression": "SUM(`total_records`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Authorized Records by Team",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "team_abbr",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_records)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "data_region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "catch-rate-by-team",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9e19e020",
+                  "fields": [
+                    {
+                      "name": "data_region",
+                      "expression": "`data_region`"
+                    },
+                    {
+                      "name": "team_abbr",
+                      "expression": "`team_abbr`"
+                    },
+                    {
+                      "name": "max(catch_rate_pct)",
+                      "expression": "MAX(`catch_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Catch Rate by Team",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "team_abbr",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(catch_rate_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "data_region",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "authorized-team-performance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9e19e020",
+                  "fields": [
+                    {
+                      "name": "team_abbr",
+                      "expression": "`team_abbr`"
+                    },
+                    {
+                      "name": "data_region",
+                      "expression": "`data_region`"
+                    },
+                    {
+                      "name": "total_records",
+                      "expression": "`total_records`"
+                    },
+                    {
+                      "name": "unique_players",
+                      "expression": "`unique_players`"
+                    },
+                    {
+                      "name": "unique_games",
+                      "expression": "`unique_games`"
+                    },
+                    {
+                      "name": "total_targets",
+                      "expression": "`total_targets`"
+                    },
+                    {
+                      "name": "total_receptions",
+                      "expression": "`total_receptions`"
+                    },
+                    {
+                      "name": "catch_rate_pct",
+                      "expression": "`catch_rate_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Authorized Team Performance**",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "team_abbr"
+                  },
+                  {
+                    "fieldName": "data_region"
+                  },
+                  {
+                    "fieldName": "total_records"
+                  },
+                  {
+                    "fieldName": "unique_players"
+                  },
+                  {
+                    "fieldName": "unique_games"
+                  },
+                  {
+                    "fieldName": "total_targets"
+                  },
+                  {
+                    "fieldName": "total_receptions"
+                  },
+                  {
+                    "fieldName": "catch_rate_pct"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

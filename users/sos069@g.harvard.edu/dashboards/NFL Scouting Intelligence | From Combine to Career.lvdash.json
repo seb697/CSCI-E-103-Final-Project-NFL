@@ -1,0 +1,2855 @@
+{
+  "datasets": [
+    {
+      "name": "ae0bb714",
+      "displayName": "bi_gold_combine_analytics",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_combine_analytics",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "83b209db",
+      "displayName": "bi_gold_coverage_effectiveness",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_coverage_effectiveness",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "4def2fe2",
+      "displayName": "bi_gold_movement_comparison",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_movement_comparison",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a7c657ae",
+      "displayName": "bi_gold_overview",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_overview",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "22e4802b",
+      "displayName": "bi_gold_receiver_performance",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_receiver_performance",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "9ebcc3d3",
+      "displayName": "bi_gold_route_effectiveness",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_route_effectiveness",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "01eaa1dd",
+      "displayName": "bi_gold_separation_bands",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_gold_separation_bands",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "82f8adce",
+      "displayName": "bi_model_comparison",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_model_comparison",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "6237c01f",
+      "displayName": "bi_overview_kpis",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_overview_kpis",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "eba6134e",
+      "displayName": "bi_prediction_quintiles",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_prediction_quintiles",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "902aa363",
+      "displayName": "bi_receiver_leaderboard",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_receiver_leaderboard",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cc3699c4",
+      "displayName": "bi_route_effectiveness",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_route_effectiveness",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "13c2c185",
+      "displayName": "bi_separation_impact",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_separation_impact",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "6bb471b1",
+      "displayName": "bi_pipeline_overview",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_pipeline_overview",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cedf6c6c",
+      "displayName": "bi_incremental_players",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_players",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "52572269",
+      "displayName": "bi_pipeline_data_quality",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_pipeline_data_quality",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "334aa388",
+      "displayName": "bi_incremental_data_quality",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_data_quality",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "60ce810c",
+      "displayName": "bi_incremental_ingestion_activity",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_ingestion_activity",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a13a6960",
+      "displayName": "bi_incremental_pipeline_status",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_pipeline_status",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "f44e3b8d",
+      "displayName": "bi_incremental_record_comparison",
+      "config": {
+        "version": "1.1",
+        "source": "final_project_group_8.nfl_big_data_bowl_2027.bi_incremental_record_comparison",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "c21a6456",
+      "displayName": "NFL Receiver Performance",
+      "layout": [
+        {
+          "widget": {
+            "name": "fac04e4b",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "#### <span style=\"font-size: 14px;\">Explore receiver performance, route effectiveness, defensive coverage and the relationship between separation and receiving outcomes.</span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 1,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "total-receivers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7c657ae",
+                  "fields": [
+                    {
+                      "name": "max(total_receivers)",
+                      "expression": "MAX(`total_receivers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Total Receivers",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_receivers)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "total-games",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7c657ae",
+                  "fields": [
+                    {
+                      "name": "max(total_games)",
+                      "expression": "MAX(`total_games`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Total Games",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_games)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "total-routes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7c657ae",
+                  "fields": [
+                    {
+                      "name": "max(total_routes)",
+                      "expression": "MAX(`total_routes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Total Routes",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(total_routes)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "2b97216c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a7c657ae",
+                  "fields": [
+                    {
+                      "name": "max(avg_separation)",
+                      "expression": "MAX(`avg_separation`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average Separation",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(avg_separation)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "e32b225e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6237c01f",
+                  "fields": [
+                    {
+                      "name": "max(avg_soe)",
+                      "expression": "MAX(`avg_soe`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average SOE",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "max(avg_soe)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "actual-vs-expected-separation-by-route",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cc3699c4",
+                  "fields": [
+                    {
+                      "name": "route_ran",
+                      "expression": "`route_ran`"
+                    },
+                    {
+                      "name": "max(avg_expected)",
+                      "expression": "MAX(`avg_expected`)"
+                    },
+                    {
+                      "name": "max(avg_separation)",
+                      "expression": "MAX(`avg_separation`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Actual vs. Expected Separation by Route**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route_ran",
+                  "displayName": "Route Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "max(avg_expected)",
+                      "displayName": "Expected Separation"
+                    },
+                    {
+                      "fieldName": "max(avg_separation)",
+                      "displayName": "Actual Separation"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 4,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "receiver-performance-leaderboard",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "22e4802b",
+                  "fields": [
+                    {
+                      "name": "display_name",
+                      "expression": "`display_name`"
+                    },
+                    {
+                      "name": "combine_position",
+                      "expression": "`combine_position`"
+                    },
+                    {
+                      "name": "total_routes",
+                      "expression": "`total_routes`"
+                    },
+                    {
+                      "name": "total_games",
+                      "expression": "`total_games`"
+                    },
+                    {
+                      "name": "avg_separation",
+                      "expression": "`avg_separation`"
+                    },
+                    {
+                      "name": "avg_cushion",
+                      "expression": "`avg_cushion`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "`avg_separation`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Receiver Performance Leaderboard**",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "display_name",
+                    "displayName": "Receiver"
+                  },
+                  {
+                    "fieldName": "combine_position",
+                    "displayName": "Position"
+                  },
+                  {
+                    "fieldName": "total_routes",
+                    "displayName": "Routes"
+                  },
+                  {
+                    "fieldName": "total_games",
+                    "displayName": "Games"
+                  },
+                  {
+                    "fieldName": "avg_separation",
+                    "displayName": "Avg. Separation (yd)"
+                  },
+                  {
+                    "fieldName": "avg_cushion",
+                    "displayName": "Avg. Cushion (yd)"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 4
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "separation-by-defensive-coverage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "83b209db",
+                  "fields": [
+                    {
+                      "name": "team_coverage_man_zone",
+                      "expression": "`team_coverage_man_zone`"
+                    },
+                    {
+                      "name": "max(avg_separation)",
+                      "expression": "MAX(`avg_separation`)"
+                    },
+                    {
+                      "name": "team_coverage_type",
+                      "expression": "`team_coverage_type`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Separation by Defensive Coverage**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(avg_separation)",
+                  "displayName": "Actual Separation",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "team_coverage_type",
+                  "displayName": "Defensive Coverage",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "color": {
+                  "fieldName": "team_coverage_man_zone",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 10,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "separation-vs-catch-target-rates",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "01eaa1dd",
+                  "fields": [
+                    {
+                      "name": "separation_band",
+                      "expression": "`separation_band`"
+                    },
+                    {
+                      "name": "max(catch_rate_pct)",
+                      "expression": "MAX(`catch_rate_pct`)"
+                    },
+                    {
+                      "name": "max(target_rate_pct)",
+                      "expression": "MAX(`target_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Separation vs. Catch and Target Rates**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "separation_band",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y"
+                    }
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "max(catch_rate_pct)",
+                      "displayName": "Catch Rate (%)"
+                    },
+                    {
+                      "fieldName": "max(target_rate_pct)",
+                      "displayName": "Target Rate (%)"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 10,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "route-volume-by-position",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9ebcc3d3",
+                  "fields": [
+                    {
+                      "name": "combine_position",
+                      "expression": "`combine_position`"
+                    },
+                    {
+                      "name": "route_ran",
+                      "expression": "`route_ran`"
+                    },
+                    {
+                      "name": "sum(total_routes)",
+                      "expression": "SUM(`total_routes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Route Volume by Position**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route_ran",
+                  "displayName": "Route Type",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(total_routes)",
+                  "displayName": "Number of Routes",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "combine_position",
+                  "displayName": "Receiver Position",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 16,
+            "width": 10,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bdb846ee",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## NFL Receiver Performance"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 0,
+            "width": 10,
+            "height": 1
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "e06a466f",
+      "displayName": "Combine & Scouting Intelligence",
+      "layout": [
+        {
+          "widget": {
+            "name": "f65a1881",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "#### <span style=\"font-size: 14px;\">Explore how Combine athletic measurements and route-running mechanics translate into on-field NFL receiver performance.</span>"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 1,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "04e12839",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## Combine & Scouting Intelligence"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 0,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "combine-speed-retention-by-route",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ae0bb714",
+                  "fields": [
+                    {
+                      "name": "max(avg_speed_retained_pct)",
+                      "expression": "MAX(`avg_speed_retained_pct`)"
+                    },
+                    {
+                      "name": "route",
+                      "expression": "`route`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Combine Speed Retention by Route**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(avg_speed_retained_pct)",
+                  "displayName": "Speed Retention (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "route",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 2,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "combine-path-efficiency-by-route",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ae0bb714",
+                  "fields": [
+                    {
+                      "name": "max(avg_path_efficiency_pct)",
+                      "expression": "MAX(`avg_path_efficiency_pct`)"
+                    },
+                    {
+                      "name": "route",
+                      "expression": "`route`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Combine Path Efficiency by Route**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(avg_path_efficiency_pct)",
+                  "displayName": "Path Efficiency (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "route",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "combine-vs-nfl-speed-retention",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4def2fe2",
+                  "fields": [
+                    {
+                      "name": "context",
+                      "expression": "`context`"
+                    },
+                    {
+                      "name": "route",
+                      "expression": "`route`"
+                    },
+                    {
+                      "name": "max(speed_retained_pct)",
+                      "expression": "MAX(`speed_retained_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Speed Retention Across Combine Drills and NFL Routes**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(speed_retained_pct)",
+                  "displayName": "Speed Retention (%)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "context",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 7,
+            "width": 10,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "40-yard-dash-vs-nfl-separation",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "22e4802b",
+                  "fields": [
+                    {
+                      "name": "combine_position",
+                      "expression": "`combine_position`"
+                    },
+                    {
+                      "name": "display_name",
+                      "expression": "`display_name`"
+                    },
+                    {
+                      "name": "forty",
+                      "expression": "`forty`"
+                    },
+                    {
+                      "name": "avg_separation",
+                      "expression": "`avg_separation`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**40-Yard Dash vs. NFL Separation**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "forty",
+                  "displayName": "40-Yard Dash (seconds)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg_separation",
+                  "displayName": "Average Separation (yd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "combine_position",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "display_name"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 12,
+            "width": 5,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "actual-vs-predicted-soe",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "902aa363",
+                  "fields": [
+                    {
+                      "name": "display_name",
+                      "expression": "`display_name`"
+                    },
+                    {
+                      "name": "total_routes",
+                      "expression": "`total_routes`"
+                    },
+                    {
+                      "name": "oof_predicted_soe",
+                      "expression": "`oof_predicted_soe`"
+                    },
+                    {
+                      "name": "actual_soe",
+                      "expression": "`actual_soe`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Actual vs Out-of-Fold Predicted SOE",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "oof_predicted_soe",
+                  "axis": {
+                    "title": "Out-of-Fold Predicted SOE"
+                  },
+                  "displayName": "Predicted SOE (yd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "actual_soe",
+                  "axis": {
+                    "title": "Actual SOE"
+                  },
+                  "displayName": "Actual SOE (yd)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "display_name"
+                  },
+                  {
+                    "fieldName": "total_routes"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 12,
+            "width": 5,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "08563a59",
+      "displayName": "Predictive Model Insights",
+      "layout": [
+        {
+          "widget": {
+            "name": "f714359a",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## **Predictive Model Insights**"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 0,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "492a4bbb",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "#### Evaluate predictive model performance, compare predicted and actual receiver separation, and explore how separation relates to career success."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 1,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "model-performance-comparison",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "82f8adce",
+                  "fields": [
+                    {
+                      "name": "feature_set",
+                      "expression": "`feature_set`"
+                    },
+                    {
+                      "name": "model",
+                      "expression": "`model`"
+                    },
+                    {
+                      "name": "max(test_pearson)",
+                      "expression": "MAX(`test_pearson`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Model Performance Comparison**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "model",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "max(test_pearson)",
+                  "displayName": "Test Pearson Correlation",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "feature_set",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 2,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "model-evaluation-results",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "82f8adce",
+                  "fields": [
+                    {
+                      "name": "model_status",
+                      "expression": "`model_status`"
+                    },
+                    {
+                      "name": "model",
+                      "expression": "`model`"
+                    },
+                    {
+                      "name": "feature_set",
+                      "expression": "`feature_set`"
+                    },
+                    {
+                      "name": "params",
+                      "expression": "`params`"
+                    },
+                    {
+                      "name": "cv_rmse",
+                      "expression": "`cv_rmse`"
+                    },
+                    {
+                      "name": "cv_pearson",
+                      "expression": "`cv_pearson`"
+                    },
+                    {
+                      "name": "test_rmse",
+                      "expression": "`test_rmse`"
+                    },
+                    {
+                      "name": "test_pearson",
+                      "expression": "`test_pearson`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`cv_rmse`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Model Evaluation Results**",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "model_status",
+                    "style": {
+                      "type": "basic",
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Champion"
+                            },
+                            "operator": "="
+                          },
+                          "backgroundColor": "#00A972"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fieldName": "model",
+                    "displayName": "Model"
+                  },
+                  {
+                    "fieldName": "feature_set",
+                    "displayName": "Feature Set"
+                  },
+                  {
+                    "fieldName": "params"
+                  },
+                  {
+                    "fieldName": "cv_rmse",
+                    "displayName": "CV RMSE"
+                  },
+                  {
+                    "fieldName": "cv_pearson",
+                    "displayName": "CV Correlation"
+                  },
+                  {
+                    "fieldName": "test_rmse",
+                    "displayName": "Test RMSE"
+                  },
+                  {
+                    "fieldName": "test_pearson",
+                    "displayName": "Test Correlation"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 4
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "predicted-vs-actual-soe-quintile",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "eba6134e",
+                  "fields": [
+                    {
+                      "name": "sum(receiver_count)",
+                      "expression": "SUM(`receiver_count`)"
+                    },
+                    {
+                      "name": "quintile",
+                      "expression": "`quintile`"
+                    },
+                    {
+                      "name": "max(predicted_soe)",
+                      "expression": "MAX(`predicted_soe`)"
+                    },
+                    {
+                      "name": "max(actual_soe)",
+                      "expression": "MAX(`actual_soe`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Out-of-Fold Prediction Performance by Quintile**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "quintile",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "max(predicted_soe)"
+                    },
+                    {
+                      "fieldName": "max(actual_soe)"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Separation Over Expected (yd)"
+                  }
+                },
+                "label": {
+                  "show": false
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(receiver_count)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 8,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "separation-career-success",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "13c2c185",
+                  "fields": [
+                    {
+                      "name": "separation_measure",
+                      "expression": "`separation_measure`"
+                    },
+                    {
+                      "name": "max(p_value)",
+                      "expression": "MAX(`p_value`)"
+                    },
+                    {
+                      "name": "max(receivers)",
+                      "expression": "MAX(`receivers`)"
+                    },
+                    {
+                      "name": "max(correlation)",
+                      "expression": "MAX(`correlation`)"
+                    },
+                    {
+                      "name": "success_measure",
+                      "expression": "`success_measure`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Separation and Career Success**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "max(correlation)",
+                  "axis": {
+                    "title": "Correlation with Career Success"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "success_measure",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "color": {
+                  "fieldName": "separation_measure",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "extra": [
+                  {
+                    "fieldName": "max(p_value)"
+                  },
+                  {
+                    "fieldName": "max(receivers)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 5,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "predicted-receiver-rankings",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "902aa363",
+                  "fields": [
+                    {
+                      "name": "scouting_rank",
+                      "expression": "`scouting_rank`"
+                    },
+                    {
+                      "name": "display_name",
+                      "expression": "`display_name`"
+                    },
+                    {
+                      "name": "draft_year",
+                      "expression": "`draft_year`"
+                    },
+                    {
+                      "name": "draft_overall_pick",
+                      "expression": "TRY_CAST(`draft_overall_pick` AS INT)"
+                    },
+                    {
+                      "name": "scouting_predicted_soe",
+                      "expression": "`scouting_predicted_soe`"
+                    },
+                    {
+                      "name": "actual_soe",
+                      "expression": "`actual_soe`"
+                    },
+                    {
+                      "name": "oof_predicted_soe",
+                      "expression": "`oof_predicted_soe`"
+                    },
+                    {
+                      "name": "prediction_error",
+                      "expression": "`prediction_error`"
+                    },
+                    {
+                      "name": "total_routes",
+                      "expression": "`total_routes`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`scouting_rank`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Model-Based Scouting Rankings**",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "scouting_rank"
+                  },
+                  {
+                    "fieldName": "display_name",
+                    "displayName": "Receiver"
+                  },
+                  {
+                    "fieldName": "draft_year",
+                    "displayName": "Draft Year"
+                  },
+                  {
+                    "fieldName": "draft_overall_pick",
+                    "displayName": "Draft Pick"
+                  },
+                  {
+                    "fieldName": "scouting_predicted_soe"
+                  },
+                  {
+                    "fieldName": "actual_soe",
+                    "displayName": "Actual SOE"
+                  },
+                  {
+                    "fieldName": "oof_predicted_soe"
+                  },
+                  {
+                    "fieldName": "prediction_error",
+                    "displayName": "Prediction Error"
+                  },
+                  {
+                    "fieldName": "total_routes",
+                    "displayName": "Routes"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 14,
+            "width": 10,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "ceb8fc33",
+      "displayName": "Data Pipeline & Refresh Monitoring",
+      "layout": [
+        {
+          "widget": {
+            "name": "0b52a488",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "## **Data Pipeline & Refresh Monitoring**"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 0,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "99479577",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "#### Monitor incremental ingestion across all seven NFL source entities, including record volumes, ingestion activity, main versus incremental table comparisons, and business key validation. The monitoring views provide visibility into pipeline activity and data quality across the lakehouse."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 1,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "player-records-across-lakehouse-layers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f44e3b8d",
+                  "fields": [
+                    {
+                      "name": "layer",
+                      "expression": "`layer`"
+                    },
+                    {
+                      "name": "entity",
+                      "expression": "`entity`"
+                    },
+                    {
+                      "name": "sum(record_difference)",
+                      "expression": "SUM(`record_difference`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`comparison_status` IN ('Counts Differ')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "### **Incremental Record Differences by Entity**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "layout": "group"
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "entity",
+                  "axis": {
+                    "title": "Entity"
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(record_difference)",
+                  "axis": {
+                    "title": "Record Difference Sum"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "layer",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 6,
+            "width": 10,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bronze-player-records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a13a6960",
+                  "fields": [
+                    {
+                      "name": "countdistinct(entity)",
+                      "expression": "COUNT(DISTINCT `entity`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Source Entities",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(entity)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 2,
+            "width": 5,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "31432f5b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a13a6960",
+                  "fields": [
+                    {
+                      "name": "countdistinct(table_name)",
+                      "expression": "COUNT(DISTINCT `table_name`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`table_type` IN ('Main')"
+                    },
+                    {
+                      "expression": "`table_status` IN ('Available')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Main Bronze & Silver Tables",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(table_name)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 5,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "863e3740",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "334aa388",
+                  "fields": [
+                    {
+                      "name": "countdistinct(table_name)",
+                      "expression": "COUNT(DISTINCT `table_name`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`dq_status` IN ('PASS')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Silver DQ Checks Passed",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(table_name)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 5,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "034132e8",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a13a6960",
+                  "fields": [
+                    {
+                      "name": "countdistinct(table_name)",
+                      "expression": "COUNT(DISTINCT `table_name`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`table_type` IN ('Incremental')"
+                    },
+                    {
+                      "expression": "`table_status` IN ('Available')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Incremental Tables",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(table_name)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 4,
+            "width": 5,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "incremental-player-monitoring",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "cedf6c6c",
+                  "fields": [
+                    {
+                      "name": "batch",
+                      "expression": "`batch`"
+                    },
+                    {
+                      "name": "nfl_id",
+                      "expression": "`nfl_id`"
+                    },
+                    {
+                      "name": "display_name",
+                      "expression": "`display_name`"
+                    },
+                    {
+                      "name": "nfl_position",
+                      "expression": "`nfl_position`"
+                    },
+                    {
+                      "name": "expected_operation",
+                      "expression": "`expected_operation`"
+                    },
+                    {
+                      "name": "silver_status",
+                      "expression": "`silver_status`"
+                    },
+                    {
+                      "name": "gold_status",
+                      "expression": "`gold_status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": {
+                  "value": "### Incremental Player Monitoring",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-size: 12px;\">Simulated daily inserts and updates</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "batch"
+                  },
+                  {
+                    "fieldName": "nfl_id"
+                  },
+                  {
+                    "fieldName": "display_name"
+                  },
+                  {
+                    "fieldName": "nfl_position"
+                  },
+                  {
+                    "fieldName": "expected_operation"
+                  },
+                  {
+                    "fieldName": "silver_status",
+                    "style": {
+                      "type": "basic",
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Present"
+                            },
+                            "operator": "="
+                          },
+                          "backgroundColor": "#00A972"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Missing"
+                            },
+                            "operator": "="
+                          },
+                          "backgroundColor": {
+                            "themeColorType": "visualizationColors",
+                            "position": 10
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "fieldName": "gold_status",
+                    "style": {
+                      "type": "basic",
+                      "rules": [
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Present"
+                            },
+                            "operator": "="
+                          },
+                          "backgroundColor": "#00A972"
+                        },
+                        {
+                          "condition": {
+                            "operand": {
+                              "type": "data-value",
+                              "value": "Missing"
+                            },
+                            "operator": "="
+                          },
+                          "backgroundColor": {
+                            "themeColorType": "visualizationColors",
+                            "position": 10
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 24,
+            "width": 10,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "48811670",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "334aa388",
+                  "fields": [
+                    {
+                      "name": "entity",
+                      "expression": "`entity`"
+                    },
+                    {
+                      "name": "table_type",
+                      "expression": "`table_type`"
+                    },
+                    {
+                      "name": "total_records",
+                      "expression": "`total_records`"
+                    },
+                    {
+                      "name": "null_key_records",
+                      "expression": "`null_key_records`"
+                    },
+                    {
+                      "name": "duplicate_records",
+                      "expression": "`duplicate_records`"
+                    },
+                    {
+                      "name": "duplicate_rate_pct",
+                      "expression": "`duplicate_rate_pct`"
+                    },
+                    {
+                      "name": "dq_status",
+                      "expression": "`dq_status`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`entity`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "showDescription": false,
+                "title": {
+                  "value": "### **Consolidated Silver Data Quality**",
+                  "fields": []
+                },
+                "description": {
+                  "value": "<span style=\"font-size: 12px;\">Simulated daily inserts and updates</span>",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "entity"
+                  },
+                  {
+                    "fieldName": "table_type"
+                  },
+                  {
+                    "fieldName": "total_records"
+                  },
+                  {
+                    "fieldName": "null_key_records"
+                  },
+                  {
+                    "fieldName": "duplicate_records"
+                  },
+                  {
+                    "fieldName": "duplicate_rate_pct"
+                  },
+                  {
+                    "fieldName": "dq_status"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 21,
+            "width": 10,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "main-vs-incremental-pipeline-records",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f44e3b8d",
+                  "fields": [
+                    {
+                      "name": "entity",
+                      "expression": "`entity`"
+                    },
+                    {
+                      "name": "layer",
+                      "expression": "`layer`"
+                    },
+                    {
+                      "name": "main_records",
+                      "expression": "`main_records`"
+                    },
+                    {
+                      "name": "incremental_records",
+                      "expression": "`incremental_records`"
+                    },
+                    {
+                      "name": "record_difference",
+                      "expression": "`record_difference`"
+                    },
+                    {
+                      "name": "comparison_status",
+                      "expression": "`comparison_status`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`entity`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "### **Main vs. Incremental Pipeline Records**",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "entity"
+                  },
+                  {
+                    "fieldName": "layer"
+                  },
+                  {
+                    "fieldName": "main_records"
+                  },
+                  {
+                    "fieldName": "incremental_records"
+                  },
+                  {
+                    "fieldName": "record_difference"
+                  },
+                  {
+                    "fieldName": "comparison_status"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 0
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 13,
+            "width": 10,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "latest-ingestion-activity",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "60ce810c",
+                  "fields": [
+                    {
+                      "name": "entity",
+                      "expression": "`entity`"
+                    },
+                    {
+                      "name": "table_type",
+                      "expression": "`table_type`"
+                    },
+                    {
+                      "name": "source_files",
+                      "expression": "`source_files`"
+                    },
+                    {
+                      "name": "total_records",
+                      "expression": "`total_records`"
+                    },
+                    {
+                      "name": "first_ingestion",
+                      "expression": "`first_ingestion`"
+                    },
+                    {
+                      "name": "latest_ingestion",
+                      "expression": "`latest_ingestion`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "`latest_ingestion`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "### **Latest Ingestion Activity**",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "entity"
+                  },
+                  {
+                    "fieldName": "table_type"
+                  },
+                  {
+                    "fieldName": "source_files"
+                  },
+                  {
+                    "fieldName": "total_records"
+                  },
+                  {
+                    "fieldName": "first_ingestion"
+                  },
+                  {
+                    "fieldName": "latest_ingestion"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 5
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 17,
+            "width": 10,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
