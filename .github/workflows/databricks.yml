@@ -1,3 +1,7 @@
+# Databricks CI/CD
+# Automatically validates the Databricks Asset Bundle on pull requests and pushes to main
+# Deploys the bundle to the development environment after successful validation
+
 name: Databricks CI/CD
 
 on:
