@@ -1,4 +1,23 @@
 # Databricks notebook source
+# DBTITLE 1,Notebook overview
+# MAGIC %md
+# MAGIC # 01 — Bronze Layer Ingestion (NFL Big Data Bowl 2027)
+# MAGIC
+# MAGIC This notebook is the **first step of the group 8 medallion pipeline**: it ingests the raw NFL Big Data Bowl 2027 CSV files from the Unity Catalog volume (`/Volumes/final_project_group_8/nfl_big_data_bowl_2027/nfl_big_data_bowl_2027_volume/`) into **bronze** Delta tables in schema `final_project_group_8.nfl_big_data_bowl_2027`.
+# MAGIC
+# MAGIC **What it does, cell by cell:**
+# MAGIC
+# MAGIC 1. **Environment setup** — creates the `final_project_group_8` catalog, the `nfl_big_data_bowl_2027` schema, and the source volume if they don't already exist.
+# MAGIC 2. **Source inspection** — lists the raw CSV files available in the volume (players, games, combine results/tracking, player_play, player career successes, and per-season game tracking) with their sizes.
+# MAGIC 3. **Game-tracking profiling** — sanity-checks the three large tracking CSVs (2023–2025): row counts, column counts, and column names.
+# MAGIC 4. **`bronze_game_tracking`** — reads the three season tracking CSVs, tags each with a `season` column, unions them, and writes the full tracking dataset as a Delta table (~22.7M rows).
+# MAGIC 5. **Smaller bronze tables** — bulk-loads the remaining CSVs one-to-one into `bronze_players`, `bronze_games`, `bronze_combine_results`, `bronze_combine_tracking`, and `bronze_player_career_successes`.
+# MAGIC 6. **`bronze_player_play`** — loads the multi-line, quoted `player_play.csv` with permissive parsing into its own bronze table.
+# MAGIC
+# MAGIC All tables are written with `mode("overwrite")` and schema inference, so re-running the notebook re-ingests the raw files from scratch. Downstream notebooks (silver processing, incremental loads) read from these bronze tables.
+
+# COMMAND ----------
+
 spark.sql('CREATE CATALOG IF NOT EXISTS final_project_group_8')
 spark.sql('USE CATALOG final_project_group_8')
 spark.sql('CREATE SCHEMA IF NOT EXISTS nfl_big_data_bowl_2027')

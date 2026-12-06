@@ -1,5 +1,16 @@
 # Databricks notebook source
-## Notebook backup to Github v1
+# MAGIC %md
+# MAGIC ### **Notebook Backup to GitHub**
+# MAGIC
+# MAGIC This script automates the backup and synchronization of Databricks notebooks between the Databricks workspace and a designated GitHub repository. It exports notebooks from a specified source directory, creates or updates copies in a destination workspace directory, and automatically assigns the appropriate file extensions based on the notebook language (Python, SQL, Scala, or R).
+# MAGIC
+# MAGIC Using the GitHub REST API, the script compares notebook contents with existing repository files to identify new, modified, and obsolete notebooks. All detected changes are consolidated into a single Git commit and pushed to the specified GitHub branch. It also includes secure authentication through Databricks Secrets, retry handling for temporary API failures, and branch consistency checks to prevent conflicts during synchronization.
+# MAGIC
+# MAGIC Overall, this solution provides an automated and efficient approach to notebook backup, version control, and synchronization, ensuring that the latest Databricks notebook versions are maintained in GitHub while preserving their change history.
+
+# COMMAND ----------
+
+## Notebook backup to Github 
 
 
 from databricks.sdk import WorkspaceClient

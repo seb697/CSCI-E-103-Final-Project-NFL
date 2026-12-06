@@ -644,3 +644,12 @@ ORDER BY layer_order
 # MAGIC
 # MAGIC The dashboard refresh does not require full source
 # MAGIC reingestion or model retraining.
+
+# COMMAND ----------
+
+CATALOG = "final_project_group_8"
+SCHEMA = "nfl_big_data_bowl_2027"
+
+display(spark.sql(f"""
+SHOW TABLES IN {CATALOG}.{SCHEMA}
+"""))

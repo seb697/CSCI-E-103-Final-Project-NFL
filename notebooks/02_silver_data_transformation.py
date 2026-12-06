@@ -1,4 +1,28 @@
 # Databricks notebook source
+# DBTITLE 1,Notebook overview
+# MAGIC %md
+# MAGIC # 02 — Silver Layer Transformation (NFL Big Data Bowl 2027)
+# MAGIC
+# MAGIC This notebook is the **second step of the group 8 medallion pipeline**: it reads the raw bronze tables created by `01_Bronze_ingestion` and builds cleaned, typed **silver** tables in schema `final_project_group_8.nfl_big_data_bowl_2027`.
+# MAGIC
+# MAGIC **How it works:** for each source, the notebook first runs exploratory/quality checks against the bronze table (row counts, duplicate keys, null counts, distinct values, schema inspection via `DESCRIBE`), then creates the silver table with `CREATE OR REPLACE TABLE ... AS SELECT`, applying cleaning rules: `TRIM` on text columns, `TRY_CAST` to convert numeric strings containing `'NA'` into properly typed INT/DOUBLE columns with NULLs, and explicit column selection.
+# MAGIC
+# MAGIC **Silver tables produced:**
+# MAGIC
+# MAGIC | Silver table | Source | Key transformations |
+# MAGIC | --- | --- | --- |
+# MAGIC | `silver_players` | `bronze_players` | TRIMmed names/positions/college fields; draft_round & draft_pick cast to INT ('NA' → NULL) |
+# MAGIC | `silver_games` | `bronze_games` | Passed through as-is after duplicate/null checks on game_id |
+# MAGIC | `silver_combine_results` | `bronze_combine_results` | Metric columns (forty, vertical, ten_yd_split, etc.) TRY_CAST to DOUBLE |
+# MAGIC | `silver_combine_tracking` | `bronze_combine_tracking` | TRIMmed event/drill/entity fields |
+# MAGIC | `silver_player_play` | `bronze_player_play` | TRIMmed team/position fields; validated uniqueness of (game_id, play_id, nfl_id) |
+# MAGIC | `silver_player_career_successes` | `bronze_player_career_successes` | Explicit column selection of career snap/games/honors metrics |
+# MAGIC | `silver_game_tracking` | `bronze_game_tracking` | Full tracking data (2023–2025 seasons) passed through with season column |
+# MAGIC
+# MAGIC The final cells verify record counts, list all tables in the schema, and preview `silver_player_play`. Downstream notebooks (gold layer, incremental processing) read from these silver tables.
+
+# COMMAND ----------
+
 spark.sql("USE CATALOG final_project_group_8")
 spark.sql("USE SCHEMA nfl_big_data_bowl_2027")
 

@@ -69,51 +69,51 @@ spark.sql("USE SCHEMA nfl_big_data_bowl_2027")
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC CREATE OR REPLACE TABLE gold_wr_routes_sree
-# MAGIC USING DELTA
-# MAGIC AS
-# MAGIC SELECT
-# MAGIC     TRY_CAST(p.game_id AS BIGINT) AS game_id,
-# MAGIC     TRY_CAST(p.play_id AS BIGINT) AS play_id,
-# MAGIC     p.nfl_id,
-# MAGIC     pl.nfl_position,
-# MAGIC     TRY_CAST(p.separation_at_pass_forward AS DOUBLE) AS separation,
-# MAGIC     COALESCE(p.route_ran, 'NA') AS route_ran,
-# MAGIC     COALESCE(p.team_coverage_man_zone, 'NA') AS team_coverage_man_zone,
-# MAGIC     COALESCE(p.team_coverage_type, 'NA') AS team_coverage_type,
-# MAGIC     COALESCE(p.lined_up_position, 'NA') AS lined_up_position,
-# MAGIC     COALESCE(p.offense_formation, 'NA') AS offense_formation,
-# MAGIC     COALESCE(p.receiver_alignment, 'NA') AS receiver_alignment,
-# MAGIC     TRY_CAST(p.cushion AS DOUBLE) AS cushion,
-# MAGIC     TRY_CAST(p.down AS INT) AS down,
-# MAGIC     TRY_CAST(p.yards_to_go AS INT) AS yards_to_go,
-# MAGIC     TRY_CAST(p.quarter AS INT) AS quarter,
-# MAGIC     CASE
-# MAGIC         WHEN p.yardline_side = p.possession_team
-# MAGIC         THEN 100 - TRY_CAST(p.yardline_number AS DOUBLE)
-# MAGIC         ELSE TRY_CAST(p.yardline_number AS DOUBLE)
-# MAGIC     END AS yards_to_endzone,
-# MAGIC     TRY_CAST(p.pre_snap_home_score AS DOUBLE)
-# MAGIC       - TRY_CAST(p.pre_snap_visitor_score AS DOUBLE)
-# MAGIC       AS home_score_diff,
-# MAGIC     CASE LOWER(CAST(p.in_motion_at_ball_snap AS STRING))
-# MAGIC         WHEN 'true' THEN 1.0
-# MAGIC         WHEN 'false' THEN 0.0
-# MAGIC     END AS motion
-# MAGIC FROM silver_player_play p
-# MAGIC INNER JOIN silver_players pl
-# MAGIC     ON p.nfl_id = pl.nfl_id
-# MAGIC WHERE pl.nfl_position = 'WR'
-# MAGIC   AND TRY_CAST(p.separation_at_pass_forward AS DOUBLE) IS NOT NULL
-# MAGIC   AND TRY_CAST(p.game_id AS BIGINT) IS NOT NULL
-# MAGIC   AND TRY_CAST(p.play_id AS BIGINT) IS NOT NULL;
+# MAGIC -- CREATE OR REPLACE TABLE gold_wr_routes_sree
+# MAGIC -- USING DELTA
+# MAGIC -- AS
+# MAGIC -- SELECT
+# MAGIC --     TRY_CAST(p.game_id AS BIGINT) AS game_id,
+# MAGIC --     TRY_CAST(p.play_id AS BIGINT) AS play_id,
+# MAGIC --     p.nfl_id,
+# MAGIC --     pl.nfl_position,
+# MAGIC --     TRY_CAST(p.separation_at_pass_forward AS DOUBLE) AS separation,
+# MAGIC --     COALESCE(p.route_ran, 'NA') AS route_ran,
+# MAGIC --     COALESCE(p.team_coverage_man_zone, 'NA') AS team_coverage_man_zone,
+# MAGIC --     COALESCE(p.team_coverage_type, 'NA') AS team_coverage_type,
+# MAGIC --     COALESCE(p.lined_up_position, 'NA') AS lined_up_position,
+# MAGIC --     COALESCE(p.offense_formation, 'NA') AS offense_formation,
+# MAGIC --     COALESCE(p.receiver_alignment, 'NA') AS receiver_alignment,
+# MAGIC --     TRY_CAST(p.cushion AS DOUBLE) AS cushion,
+# MAGIC --     TRY_CAST(p.down AS INT) AS down,
+# MAGIC --     TRY_CAST(p.yards_to_go AS INT) AS yards_to_go,
+# MAGIC --     TRY_CAST(p.quarter AS INT) AS quarter,
+# MAGIC --     CASE
+# MAGIC --         WHEN p.yardline_side = p.possession_team
+# MAGIC --         THEN 100 - TRY_CAST(p.yardline_number AS DOUBLE)
+# MAGIC --         ELSE TRY_CAST(p.yardline_number AS DOUBLE)
+# MAGIC --     END AS yards_to_endzone,
+# MAGIC --     TRY_CAST(p.pre_snap_home_score AS DOUBLE)
+# MAGIC --       - TRY_CAST(p.pre_snap_visitor_score AS DOUBLE)
+# MAGIC --       AS home_score_diff,
+# MAGIC --     CASE LOWER(CAST(p.in_motion_at_ball_snap AS STRING))
+# MAGIC --         WHEN 'true' THEN 1.0
+# MAGIC --         WHEN 'false' THEN 0.0
+# MAGIC --     END AS motion
+# MAGIC -- FROM silver_player_play p
+# MAGIC -- INNER JOIN silver_players pl
+# MAGIC --     ON p.nfl_id = pl.nfl_id
+# MAGIC -- WHERE pl.nfl_position = 'WR'
+# MAGIC --   AND TRY_CAST(p.separation_at_pass_forward AS DOUBLE) IS NOT NULL
+# MAGIC --   AND TRY_CAST(p.game_id AS BIGINT) IS NOT NULL
+# MAGIC --   AND TRY_CAST(p.play_id AS BIGINT) IS NOT NULL;
 
 # COMMAND ----------
 
 # MAGIC %md
 # MAGIC ### gold_wr_routes
 # MAGIC
-# MAGIC This is a table that list all the routes ran within a game that had spearation. Each row will have the route run in the game for both WR or TE and additional information on the play. 
+# MAGIC This is a table that list all the routes ran within a game that had spearation. Each row will have the route run in the game for both WR or TE and additional information on the play. The reason why we are including TE in this is so that our model can receive additional play context for routes.
 # MAGIC
 # MAGIC | Column | Meaning |
 # MAGIC |---|---|
@@ -161,7 +161,7 @@ spark.sql("USE SCHEMA nfl_big_data_bowl_2027")
 # MAGIC  FROM silver_player_play p
 # MAGIC  INNER JOIN silver_combine_results c
 # MAGIC      ON p.nfl_id = c.nfl_id
-# MAGIC  WHERE c.combine_position IN ('WR', 'TE')
+# MAGIC  WHERE c.combine_position IN ('WR', 'TE') -- Including TEs actually helps because it helps my LGBM model learn more routes and give more context but the final model will be on WRs only --
 # MAGIC    AND TRY_CAST(p.separation_at_pass_forward AS DOUBLE) IS NOT NULL
 # MAGIC    AND TRY_CAST(p.game_id AS BIGINT) IS NOT NULL
 # MAGIC    AND TRY_CAST(p.play_id AS BIGINT) IS NOT NULL;
