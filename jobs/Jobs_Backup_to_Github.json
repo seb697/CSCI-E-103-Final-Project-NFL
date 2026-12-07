@@ -1,0 +1,54 @@
+{
+    "job_definition": {
+        "created_time": 1796682135906,
+        "creator_user_name": "final-project-group-8",
+        "job_id": 519866091717699,
+        "run_as_user_name": "final-project-group-8",
+        "settings": {
+            "email_notifications": {
+                "no_alert_for_skipped_runs": false,
+                "on_failure": [
+                    "seb697@g.harvard.edu"
+                ],
+                "on_success": [
+                    "seb697@g.harvard.edu"
+                ]
+            },
+            "format": "MULTI_TASK",
+            "max_concurrent_runs": 1,
+            "name": "Jobs_Backup_to_Github",
+            "notification_settings": {
+                "no_alert_for_canceled_runs": false,
+                "no_alert_for_skipped_runs": false
+            },
+            "parent_path": "/Workspace/Users/Groups/final-project-group-8",
+            "performance_target": "PERFORMANCE_OPTIMIZED",
+            "queue": {
+                "enabled": true
+            },
+            "schedule": {
+                "pause_status": "UNPAUSED",
+                "quartz_cron_expression": "0 30 5 * * ?",
+                "timezone_id": "EST"
+            },
+            "tasks": [
+                {
+                    "disabled": false,
+                    "email_notifications": {},
+                    "notebook_task": {
+                        "notebook_path": "/Workspace/Shared/final_project_group_8/Jobs_Backup_to_Github",
+                        "source": "WORKSPACE"
+                    },
+                    "run_if": "ALL_SUCCESS",
+                    "task_key": "Jobs_Backup_to_Github",
+                    "timeout_seconds": 0
+                }
+            ],
+            "timeout_seconds": 0,
+            "webhook_notifications": {}
+        }
+    },
+    "job_id": 519866091717699,
+    "job_name": "Jobs_Backup_to_Github",
+    "source_workspace": "https://dbc-a1f51a45-e23c.cloud.databricks.com"
+}
