@@ -1,0 +1,55 @@
+{
+    "job_definition": {
+        "created_time": 1796342152613,
+        "creator_user_name": "final-project-group-8",
+        "job_id": 847790677964004,
+        "run_as_user_name": "final-project-group-8",
+        "settings": {
+            "email_notifications": {
+                "no_alert_for_skipped_runs": false,
+                "on_failure": [
+                    "seb697@g.harvard.edu"
+                ],
+                "on_success": [
+                    "seb697@g.harvard.edu"
+                ]
+            },
+            "format": "MULTI_TASK",
+            "max_concurrent_runs": 1,
+            "name": "NFL_Daily_Backup",
+            "notification_settings": {
+                "no_alert_for_canceled_runs": false,
+                "no_alert_for_skipped_runs": false
+            },
+            "parent_path": "/Workspace/Users/Groups/final-project-group-8",
+            "performance_target": "PERFORMANCE_OPTIMIZED",
+            "queue": {
+                "enabled": true
+            },
+            "schedule": {
+                "pause_status": "UNPAUSED",
+                "quartz_cron_expression": "0 0 5 * * ?",
+                "timezone_id": "Asia/Dubai"
+            },
+            "tasks": [
+                {
+                    "disabled": false,
+                    "email_notifications": {},
+                    "notebook_task": {
+                        "notebook_path": "/Workspace/Shared/final_project_group_8/09_Daily_backup",
+                        "source": "WORKSPACE"
+                    },
+                    "run_if": "ALL_SUCCESS",
+                    "task_key": "Notebook_Daily_backup",
+                    "timeout_seconds": 0,
+                    "webhook_notifications": {}
+                }
+            ],
+            "timeout_seconds": 0,
+            "webhook_notifications": {}
+        }
+    },
+    "job_id": 847790677964004,
+    "job_name": "NFL_Daily_Backup",
+    "source_workspace": "https://dbc-a1f51a45-e23c.cloud.databricks.com"
+}

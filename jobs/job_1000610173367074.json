@@ -1,0 +1,59 @@
+{
+    "job_definition": {
+        "created_time": 1796398993772,
+        "creator_user_name": "zuh014@g.harvard.edu",
+        "job_id": 1000610173367074,
+        "run_as_user_name": "final-project-group-8",
+        "settings": {
+            "email_notifications": {},
+            "format": "MULTI_TASK",
+            "max_concurrent_runs": 1,
+            "name": "soe_wr_model_and_monitoring",
+            "queue": {
+                "enabled": true
+            },
+            "run_as": {
+                "group_name": "final-project-group-8"
+            },
+            "schedule": {
+                "pause_status": "UNPAUSED",
+                "quartz_cron_expression": "0 0 6 15 3 ?",
+                "timezone_id": "America/New_York"
+            },
+            "tasks": [
+                {
+                    "disabled": false,
+                    "email_notifications": {},
+                    "notebook_task": {
+                        "notebook_path": "/Workspace/Shared/final_project_group_8/05_baseline_model",
+                        "source": "WORKSPACE"
+                    },
+                    "run_if": "ALL_SUCCESS",
+                    "task_key": "soe_wr_model",
+                    "timeout_seconds": 0
+                },
+                {
+                    "depends_on": [
+                        {
+                            "task_key": "soe_wr_model"
+                        }
+                    ],
+                    "disabled": false,
+                    "email_notifications": {},
+                    "notebook_task": {
+                        "notebook_path": "/Workspace/Shared/final_project_group_8/08_monitor_and_alerts",
+                        "source": "WORKSPACE"
+                    },
+                    "run_if": "ALL_SUCCESS",
+                    "task_key": "soe_wr_monitor",
+                    "timeout_seconds": 0
+                }
+            ],
+            "timeout_seconds": 0,
+            "webhook_notifications": {}
+        }
+    },
+    "job_id": 1000610173367074,
+    "job_name": "soe_wr_model_and_monitoring",
+    "source_workspace": "https://dbc-a1f51a45-e23c.cloud.databricks.com"
+}
