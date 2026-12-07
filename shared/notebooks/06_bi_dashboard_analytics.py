@@ -3,7 +3,7 @@
 # MAGIC ### 06 — BI dashboard analytics
 # MAGIC Gold-first reporting for NFL scouting. Includes WR and TE Combine participants; position filters distinguish them. Internal unrestricted reporting only. ML sections automatically skip missing dependencies. Minimum 30 routes for leaderboard and route comparisons is a proposed reporting threshold.
 # MAGIC
-# MAGIC ML sources are resolved from the default schema first, with project-schema fallback. Reporting views remain in the project schema. No ML tables are copied or modified.
+# MAGIC ML sources are resolved from the project schema. Reporting views remain in the project schema. No ML tables are copied or modified.
 
 # COMMAND ----------
 
@@ -15,17 +15,15 @@ display(spark.sql("SHOW TABLES"))
 
 # Resolve ML sources across both schemas without copying or overwriting other tables.
 PROJECT = "final_project_group_8.nfl_big_data_bowl_2027"
-ML_SCHEMA = "final_project_group_8.default"
+ML_SCHEMA = "final_project_group_8.nfl_big_data_bowl_2027"
 ML_NAMES = ["ml_route_separation", "ml_wr_soe", "ml_wr_separation_value", "ml_wr_model_table", "ml_wr_model_results", "ml_wr_separation_predictions", "ml_wr_eval_quintiles"]
 ml_sources = {}
 for name in ML_NAMES:
-    candidates = [f"{ML_SCHEMA}.{name}", f"{PROJECT}.{name}"]
+    candidates = [f"{PROJECT}.{name}"]
     found = [path for path in candidates if spark.catalog.tableExists(path)]
     if found:
         ml_sources[name] = found[0]
         print(f"{name}: {found[0]}")
-        if len(found) > 1:
-            print("  Both schemas contain this name; using default (confirmed ML output location).")
     else:
         print(f"{name}: not available yet")
 
@@ -299,7 +297,7 @@ SELECT
         ELSE 'Non-Holdout'
     END AS evaluation_group
 
-FROM final_project_group_8.default.ml_wr_separation_predictions
+FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_separation_predictions
 """)
 
 display(spark.sql("""
@@ -360,7 +358,7 @@ WITH ranked AS (
                      model, feature_set, params
         ) AS overall_rank
 
-    FROM final_project_group_8.default.ml_wr_model_results
+    FROM final_project_group_8.nfl_big_data_bowl_2027.ml_wr_model_results
 )
 
 SELECT *,

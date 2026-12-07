@@ -1641,6 +1641,10 @@
                       "expression": "`model`"
                     },
                     {
+                      "name": "test_pearson",
+                      "expression": "`test_pearson`"
+                    },
+                    {
                       "name": "feature_set",
                       "expression": "`feature_set`"
                     },
@@ -1659,10 +1663,6 @@
                     {
                       "name": "test_rmse",
                       "expression": "`test_rmse`"
-                    },
-                    {
-                      "name": "test_pearson",
-                      "expression": "`test_pearson`"
                     }
                   ],
                   "disaggregated": true,
@@ -1710,6 +1710,10 @@
                     "displayName": "Model"
                   },
                   {
+                    "fieldName": "test_pearson",
+                    "displayName": "Test Correlation"
+                  },
+                  {
                     "fieldName": "feature_set",
                     "displayName": "Feature Set"
                   },
@@ -1727,17 +1731,13 @@
                   {
                     "fieldName": "test_rmse",
                     "displayName": "Test RMSE"
-                  },
-                  {
-                    "fieldName": "test_pearson",
-                    "displayName": "Test Correlation"
                   }
                 ],
                 "rowOrder": [
                   {
                     "by": "column",
                     "field": {
-                      "index": 4
+                      "index": 5
                     }
                   }
                 ]
@@ -2094,7 +2094,7 @@
               "encodings": {
                 "text": {
                   "lines": [
-                    "#### Monitor incremental ingestion across all seven NFL source entities, including record volumes, ingestion activity, main versus incremental table comparisons, and business key validation. The monitoring views provide visibility into pipeline activity and data quality across the lakehouse."
+                    "#### Monitor production pipeline record volumes, ingestion activity, historical incremental processing, and Silver-layer data quality across all seven NFL source entities."
                   ],
                   "fields": []
                 }
@@ -2143,7 +2143,7 @@
               "frame": {
                 "showTitle": true,
                 "title": {
-                  "value": "### **Incremental Record Differences by Entity**",
+                  "value": "### Historical Incremental Record Differences",
                   "fields": []
                 }
               },
@@ -2345,19 +2345,11 @@
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "a13a6960",
+                  "datasetName": "334aa388",
                   "fields": [
                     {
                       "name": "countdistinct(table_name)",
                       "expression": "COUNT(DISTINCT `table_name`)"
-                    }
-                  ],
-                  "filters": [
-                    {
-                      "expression": "`table_type` IN ('Incremental')"
-                    },
-                    {
-                      "expression": "`table_status` IN ('Available')"
                     }
                   ],
                   "disaggregated": false
@@ -2368,7 +2360,7 @@
               "frame": {
                 "showTitle": true,
                 "title": {
-                  "value": "Incremental Tables",
+                  "value": "Silver Tables Monitored",
                   "fields": []
                 }
               },
@@ -2697,7 +2689,7 @@
               "frame": {
                 "showTitle": true,
                 "title": {
-                  "value": "### **Main vs. Incremental Pipeline Records**",
+                  "value": "### Historical Incremental Record Comparison",
                   "fields": []
                 }
               },
