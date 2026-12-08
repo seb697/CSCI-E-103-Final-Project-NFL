@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC This first cell code is required because Utility Catalog has a limit of number of tables it can save. Ideally We would vacum or truncate old backups kept after a specific period agreed on with business team.
+# MAGIC This first cell code is required because Utility Catalog has a limit of number of tables it can save so we can't have several days backup within the current configuration. Ideally we would truncate old backups kept after a specific period agreed on with business team.
 
 # COMMAND ----------
 
